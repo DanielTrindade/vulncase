@@ -27,7 +27,7 @@ export function PaginaNovoAchado() {
             {projeto.data.nome}
           </Link>
         }
-        titulo="Novo achado"
+        titulo="Registrar achado"
         descricao={`O código será gerado no projeto ${projeto.data.prefixo}.`}
       />
       <FormularioAchado projetoId={projeto.data.id} />

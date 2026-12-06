@@ -125,13 +125,52 @@ describe('painel', () => {
     expect(g.porStatus.Aberto).toBe(3)
     expect(g.semResponsavel).toBe(2)
     expect(g.vencidos).toBe(2)
-    // Mais graves: severidade e depois data de registro mais antiga.
+    // Fila: severidade, depois data-limite mais próxima; sem data-limite vai por último.
     expect(g.maisGraves.map((m) => m.codigo)).toEqual([
       `${p1.prefixo}-0001`,
       `${p2.prefixo}-0007`,
       `${p1.prefixo}-0002`,
       `${p1.prefixo}-0003`,
       `${p2.prefixo}-0008`,
+    ])
+  })
+
+  it('na mesma severidade, a fila ordena pela data-limite mais próxima', async () => {
+    const analista = await t.criarUsuario('Analista')
+    const [p] = await t.db
+      .insert(projetos)
+      .values({ prefixo: prefixoUnico(), nome: 'Prazos', responsavelTecnicoId: analista.id })
+      .returning()
+    const base = {
+      projetoId: p!.id,
+      titulo: 't',
+      descricao: 'd',
+      origem: 'Outra' as const,
+      severidade: 'Alta' as const,
+      localizacao: 'l',
+      correcaoProposta: 'c',
+      registradoPorId: analista.id,
+    }
+    await t.db.insert(achados).values([
+      { ...base, codigo: `${p!.prefixo}-0001`, criadoEm: new Date(Date.UTC(2026, 0, 1)) },
+      {
+        ...base,
+        codigo: `${p!.prefixo}-0002`,
+        criadoEm: new Date(Date.UTC(2026, 0, 2)),
+        dataLimite: amanha,
+      },
+      {
+        ...base,
+        codigo: `${p!.prefixo}-0003`,
+        criadoEm: new Date(Date.UTC(2026, 0, 3)),
+        dataLimite: ontem,
+      },
+    ])
+    const res = await t.requisitar(`/api/projetos/${p!.id}/painel`, { cookie })
+    expect(((await res.json()) as Ind).maisGraves.map((m) => m.codigo)).toEqual([
+      `${p!.prefixo}-0003`,
+      `${p!.prefixo}-0002`,
+      `${p!.prefixo}-0001`,
     ])
   })
 

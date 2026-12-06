@@ -11,3 +11,10 @@ export function formatarDataHora(instante: string | Date | null): string {
   if (!instante) return '—'
   return formatoDataHora.format(new Date(instante))
 }
+
+const formatoDia = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' })
+
+export function formatarDia(instante: string | Date | null): string {
+  if (!instante) return '—'
+  return formatoDia.format(new Date(instante))
+}

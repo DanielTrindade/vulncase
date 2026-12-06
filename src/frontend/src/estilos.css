@@ -5,48 +5,47 @@
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
- * Tokens do design (docs/09-design-da-interface.md). Os nomes seguem o shadcn/ui para que os
+ * Tokens do design (src/frontend/DESIGN.md). Os nomes seguem o shadcn/ui para que os
  * componentes funcionem sem alteração; os valores são próprios do VulnCase.
  */
 :root {
-  --radius: 0.625rem; /* 10px: painéis. Controles usam radius-md (6px). */
+  --radius: 0.5rem;
 
-  --background: #f2f4f3; /* Névoa */
-  --foreground: #1b1f24; /* Grafite */
-  --card: #ffffff; /* Papel */
-  --card-foreground: #1b1f24;
+  --background: #fafaf7;
+  --foreground: #1c1f22;
+  --card: #ffffff;
+  --card-foreground: #1c1f22;
   --popover: #ffffff;
-  --popover-foreground: #1b1f24;
-  --primary: #0b5d63; /* Petróleo */
+  --popover-foreground: #1c1f22;
+  --primary: #2f5d57;
   --primary-foreground: #ffffff;
-  --secondary: #e7ecea;
-  --secondary-foreground: #1b1f24;
-  --muted: #eef1f0;
-  --muted-foreground: #5a6470;
-  --accent: #e3eeed;
-  --accent-foreground: #0b4146;
-  --destructive: #a61b1b;
-  --border: #d8dedb; /* Linha */
-  --input: #c9d1ce;
-  --ring: #0b5d63;
+  --secondary: #ebe9e2;
+  --secondary-foreground: #1c1f22;
+  --muted: #f0efe9;
+  --muted-foreground: #5c6164;
+  --accent: #e7efec;
+  --accent-foreground: #1f3f3b;
+  --destructive: #b3261e;
+  --border: #dedcd3;
+  --input: #cbc8bd;
+  --ring: #2f5d57;
 
-  /* Escala de severidade (ordinal, do quente ao frio). */
-  --sev-critica: #a61b1b;
-  --sev-alta: #c2410c;
-  --sev-media: #a16207;
-  --sev-baixa: #3f6e8c;
-  --sev-informativa: #6b7280;
+  --cabecalho: #2f5d57;
+  --cabecalho-foreground: #ffffff;
+  --cabecalho-suave: #c9ddd8;
 
-  /* Status: cores de estado, distintas da escala de severidade. */
-  --st-aberto: #0b5d63;
-  --st-correcao: #8a5a00;
-  --st-verificacao: #6b4fa3;
-  --st-encerrado: #2f7a4b;
-  --st-neutro: #5a6470;
+  /* Pulseiras de triagem (Protocolo de Manchester): fundo e texto de cada severidade. */
+  --sev-critica: #c62337;
+  --sev-critica-texto: #ffffff;
+  --sev-alta: #ef7036;
+  --sev-alta-texto: #1c1f22;
+  --sev-media: #f2c230;
+  --sev-media-texto: #1c1f22;
+  --sev-baixa: #2e7d47;
+  --sev-baixa-texto: #ffffff;
+  --sev-informativa: #2a73a0;
+  --sev-informativa-texto: #ffffff;
 
-  --sidebar: #e8ecea;
-
-  /* Curvas de Emil Kowalski (STANDARDS.md). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -56,48 +55,49 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #101816;
-    --foreground: #e4ebe8;
-    --card: #16201e;
-    --card-foreground: #e4ebe8;
-    --popover: #1a2523;
-    --popover-foreground: #e4ebe8;
-    --primary: #4fb3ae;
-    --primary-foreground: #06201f;
-    --secondary: #22302d;
-    --secondary-foreground: #e4ebe8;
-    --muted: #1c2826;
-    --muted-foreground: #9aaba6;
-    --accent: #20322f;
-    --accent-foreground: #cdeae6;
-    --destructive: #f07167;
-    --border: #2a3835;
-    --input: #34443f;
-    --ring: #4fb3ae;
+    --background: #131615;
+    --foreground: #e6e8e3;
+    --card: #1b1f1e;
+    --card-foreground: #e6e8e3;
+    --popover: #212625;
+    --popover-foreground: #e6e8e3;
+    --primary: #7cc0b2;
+    --primary-foreground: #0f2421;
+    --secondary: #262b2a;
+    --secondary-foreground: #e6e8e3;
+    --muted: #202524;
+    --muted-foreground: #a3aaa6;
+    --accent: #23302d;
+    --accent-foreground: #cfe7e1;
+    --destructive: #f2867c;
+    --border: #2d3331;
+    --input: #3a413f;
+    --ring: #7cc0b2;
 
-    --sev-critica: #f07167;
-    --sev-alta: #f4975a;
-    --sev-media: #e0b44c;
-    --sev-baixa: #7fb0d4;
-    --sev-informativa: #a3acb9;
+    --cabecalho: #1d3b37;
+    --cabecalho-foreground: #f1f5f3;
+    --cabecalho-suave: #a9c7c0;
 
-    --st-aberto: #4fb3ae;
-    --st-correcao: #e0b44c;
-    --st-verificacao: #b49be6;
-    --st-encerrado: #6fcf97;
-    --st-neutro: #9aaba6;
-
-    --sidebar: #0c1311;
+    --sev-critica: #e04a5b;
+    --sev-critica-texto: #ffffff;
+    --sev-alta: #f2864f;
+    --sev-alta-texto: #1c1f22;
+    --sev-media: #f2c94c;
+    --sev-media-texto: #1c1f22;
+    --sev-baixa: #4fae6c;
+    --sev-baixa-texto: #0f1f14;
+    --sev-informativa: #5aa2d0;
+    --sev-informativa-texto: #0d1b24;
     color-scheme: dark;
   }
 }
 
 @theme inline {
-  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
@@ -119,18 +119,20 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
+  --color-cabecalho: var(--cabecalho);
+  --color-cabecalho-foreground: var(--cabecalho-foreground);
+  --color-cabecalho-suave: var(--cabecalho-suave);
 
   --color-sev-critica: var(--sev-critica);
   --color-sev-alta: var(--sev-alta);
   --color-sev-media: var(--sev-media);
   --color-sev-baixa: var(--sev-baixa);
   --color-sev-informativa: var(--sev-informativa);
-  --color-st-aberto: var(--st-aberto);
-  --color-st-correcao: var(--st-correcao);
-  --color-st-verificacao: var(--st-verificacao);
-  --color-st-encerrado: var(--st-encerrado);
-  --color-st-neutro: var(--st-neutro);
+  --color-sev-critica-texto: var(--sev-critica-texto);
+  --color-sev-alta-texto: var(--sev-alta-texto);
+  --color-sev-media-texto: var(--sev-media-texto);
+  --color-sev-baixa-texto: var(--sev-baixa-texto);
+  --color-sev-informativa-texto: var(--sev-informativa-texto);
 
   --ease-out: var(--ease-out);
   --ease-in-out: var(--ease-in-out);
@@ -142,10 +144,21 @@
   }
   html {
     font-size: 15px;
+    scrollbar-color: var(--input) transparent;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: 'tnum' 1; /* algarismos tabulares: contagens e datas alinham */
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  input,
+  textarea {
+    caret-color: var(--primary);
+  }
+  a {
+    text-underline-offset: 3px;
   }
   h1,
   h2,
@@ -250,19 +263,6 @@
   }
 }
 
-/* Faixa de severidade: o único momento orquestrado, uma vez por visita ao painel. */
-@keyframes revelar-faixa {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.faixa-revela {
-  animation: revelar-faixa 600ms var(--ease-in-out) both;
-}
-
 /* Hover com movimento só em dispositivos com mouse. */
 @media (hover: none) {
   .so-mouse-hover:hover {
@@ -288,9 +288,6 @@
   }
   .modal[data-state='closed'] {
     animation: modal-opacidade 120ms ease reverse;
-  }
-  .faixa-revela {
-    animation: so-opacidade 200ms ease both;
   }
 }
 @keyframes so-opacidade {

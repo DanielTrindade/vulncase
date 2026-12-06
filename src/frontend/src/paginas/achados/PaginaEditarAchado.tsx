@@ -27,12 +27,21 @@ export function PaginaEditarAchado() {
     <>
       <CabecalhoPagina
         antes={
-          <Link to={`/achados/${a.id}`} className="font-mono hover:underline">
-            {a.codigo}
-          </Link>
+          <span className="flex items-center gap-2">
+            <Link
+              to={`/projetos/${a.projeto.id}`}
+              className="hover:text-foreground hover:underline"
+            >
+              {a.projeto.nome}
+            </Link>
+            <span aria-hidden>/</span>
+            <Link to={`/achados/${a.id}`} className="font-mono text-foreground hover:underline">
+              {a.codigo}
+            </Link>
+          </span>
         }
         titulo="Editar achado"
-        descricao={a.projeto.nome}
+        descricao={a.titulo}
       />
       <FormularioAchado
         key={a.versao}

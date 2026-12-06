@@ -66,7 +66,8 @@ function ordenacao(f: FiltroAchados) {
   const dir = f.ordem === 'asc' ? asc : desc
   const principal =
     f.ordenarPor === 'severidade'
-      ? [dir(pesoSeveridade)]
+      ? // Como na fila do painel: na mesma severidade, o prazo mais próximo primeiro.
+        [dir(pesoSeveridade), sql`${achados.dataLimite} IS NULL`, asc(achados.dataLimite)]
       : f.ordenarPor === 'dataLimite'
         ? // Sem data-limite sempre por último.
           [sql`${achados.dataLimite} IS NULL`, dir(achados.dataLimite)]

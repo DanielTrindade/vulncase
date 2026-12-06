@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T18:41:15.797Z",
+  "title": "Design System: VulnCase",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Papel morno",
+        "canonical": "oklch(98.4% 0.004 106)",
+        "dark": "#131615",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(25% 0.002 106)",
+          "oklch(35% 0.003 106)",
+          "oklch(45% 0.004 106)",
+          "oklch(55% 0.004 106)",
+          "oklch(65% 0.004 106)",
+          "oklch(80% 0.002 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(23.7% 0.007 248)",
+        "dark": "#e6e8e3",
+        "tonalRamp": [
+          "oklch(15% 0.002 248)",
+          "oklch(25% 0.004 248)",
+          "oklch(35% 0.005 248)",
+          "oklch(45% 0.007 248)",
+          "oklch(55% 0.007 248)",
+          "oklch(65% 0.006 248)",
+          "oklch(80% 0.004 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Folha branca",
+        "canonical": "oklch(100% 0 0)",
+        "dark": "#1b1f1e"
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "Folha branca (camada)",
+        "dark": "#212625"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Verde-prontuário",
+        "canonical": "oklch(44.4% 0.052 185)",
+        "dark": "#7cc0b2",
+        "tonalRamp": [
+          "oklch(15% 0.013 185)",
+          "oklch(25% 0.026 185)",
+          "oklch(35% 0.039 185)",
+          "oklch(45% 0.052 185)",
+          "oklch(55% 0.052 185)",
+          "oklch(65% 0.045 185)",
+          "oklch(80% 0.026 185)",
+          "oklch(95% 0.006 185)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "Branco sobre verde",
+        "dark": "#0f2421"
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Papel velho (botão secundário)",
+        "canonical": "oklch(93.4% 0.010 94)",
+        "dark": "#262b2a"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Papel velho",
+        "canonical": "oklch(95.1% 0.008 99)",
+        "dark": "#202524",
+        "tonalRamp": [
+          "oklch(15% 0.002 99)",
+          "oklch(25% 0.004 99)",
+          "oklch(35% 0.006 99)",
+          "oklch(45% 0.008 99)",
+          "oklch(55% 0.008 99)",
+          "oklch(65% 0.007 99)",
+          "oklch(80% 0.004 99)",
+          "oklch(95% 0.001 99)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Grafite suave",
+        "canonical": "oklch(48.9% 0.008 234)",
+        "dark": "#a3aaa6",
+        "tonalRamp": [
+          "oklch(15% 0.002 234)",
+          "oklch(25% 0.004 234)",
+          "oklch(35% 0.006 234)",
+          "oklch(45% 0.008 234)",
+          "oklch(55% 0.008 234)",
+          "oklch(65% 0.007 234)",
+          "oklch(80% 0.004 234)",
+          "oklch(95% 0.001 234)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Verde-orvalho",
+        "canonical": "oklch(94.5% 0.009 172)",
+        "dark": "#23302d"
+      },
+      "accent-foreground": {
+        "role": "primary",
+        "displayName": "Verde profundo",
+        "dark": "#cfe7e1"
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Vermelho-alerta",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "dark": "#f2867c",
+        "tonalRamp": [
+          "oklch(15% 0.045 29)",
+          "oklch(25% 0.089 29)",
+          "oklch(35% 0.134 29)",
+          "oklch(45% 0.178 29)",
+          "oklch(55% 0.178 29)",
+          "oklch(65% 0.156 29)",
+          "oklch(80% 0.089 29)",
+          "oklch(95% 0.022 29)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "oklch(89.4% 0.012 96)",
+        "dark": "#2d3331"
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Fio de campo",
+        "canonical": "oklch(83.2% 0.015 94)",
+        "dark": "#3a413f"
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Anel de foco",
+        "dark": "#7cc0b2"
+      },
+      "cabecalho": {
+        "role": "primary",
+        "displayName": "Verde-cabeçalho (= primário)",
+        "canonical": "oklch(44.4% 0.052 185)",
+        "dark": "#1d3b37",
+        "tonalRamp": [
+          "oklch(15% 0.013 185)",
+          "oklch(25% 0.026 185)",
+          "oklch(35% 0.039 185)",
+          "oklch(45% 0.052 185)",
+          "oklch(55% 0.052 185)",
+          "oklch(65% 0.045 185)",
+          "oklch(80% 0.026 185)",
+          "oklch(95% 0.006 185)"
+        ]
+      },
+      "cabecalho-foreground": {
+        "role": "primary",
+        "displayName": "Branco do cabeçalho",
+        "dark": "#f1f5f3"
+      },
+      "cabecalho-suave": {
+        "role": "primary",
+        "displayName": "Verde-névoa",
+        "dark": "#a9c7c0"
+      },
+      "sev-critica": {
+        "role": "secondary",
+        "displayName": "Vermelho Manchester (Crítica)",
+        "canonical": "oklch(53.7% 0.196 21)",
+        "dark": "#e04a5b",
+        "tonalRamp": [
+          "oklch(15% 0.049 21)",
+          "oklch(25% 0.098 21)",
+          "oklch(35% 0.147 21)",
+          "oklch(45% 0.196 21)",
+          "oklch(55% 0.196 21)",
+          "oklch(65% 0.171 21)",
+          "oklch(80% 0.098 21)",
+          "oklch(95% 0.024 21)"
+        ]
+      },
+      "sev-critica-texto": {
+        "role": "secondary",
+        "displayName": "Texto da pulseira crítica",
+        "dark": "#ffffff"
+      },
+      "sev-alta": {
+        "role": "secondary",
+        "displayName": "Laranja Manchester (Alta)",
+        "canonical": "oklch(68.8% 0.172 43)",
+        "dark": "#f2864f",
+        "tonalRamp": [
+          "oklch(15% 0.043 43)",
+          "oklch(25% 0.086 43)",
+          "oklch(35% 0.129 43)",
+          "oklch(45% 0.172 43)",
+          "oklch(55% 0.172 43)",
+          "oklch(65% 0.150 43)",
+          "oklch(80% 0.086 43)",
+          "oklch(95% 0.021 43)"
+        ]
+      },
+      "sev-alta-texto": {
+        "role": "secondary",
+        "displayName": "Texto da pulseira alta",
+        "dark": "#1c1f22"
+      },
+      "sev-media": {
+        "role": "secondary",
+        "displayName": "Amarelo Manchester (Média)",
+        "canonical": "oklch(83.4% 0.158 89)",
+        "dark": "#f2c94c",
+        "tonalRamp": [
+          "oklch(15% 0.040 89)",
+          "oklch(25% 0.079 89)",
+          "oklch(35% 0.119 89)",
+          "oklch(45% 0.158 89)",
+          "oklch(55% 0.158 89)",
+          "oklch(65% 0.139 89)",
+          "oklch(80% 0.079 89)",
+          "oklch(95% 0.020 89)"
+        ]
+      },
+      "sev-media-texto": {
+        "role": "secondary",
+        "displayName": "Texto da pulseira média",
+        "dark": "#1c1f22"
+      },
+      "sev-baixa": {
+        "role": "secondary",
+        "displayName": "Verde Manchester (Baixa)",
+        "canonical": "oklch(52.7% 0.114 151)",
+        "dark": "#4fae6c",
+        "tonalRamp": [
+          "oklch(15% 0.029 151)",
+          "oklch(25% 0.057 151)",
+          "oklch(35% 0.086 151)",
+          "oklch(45% 0.114 151)",
+          "oklch(55% 0.114 151)",
+          "oklch(65% 0.100 151)",
+          "oklch(80% 0.057 151)",
+          "oklch(95% 0.014 151)"
+        ]
+      },
+      "sev-baixa-texto": {
+        "role": "secondary",
+        "displayName": "Texto da pulseira baixa",
+        "dark": "#0f1f14"
+      },
+      "sev-informativa": {
+        "role": "secondary",
+        "displayName": "Azul Manchester (Informativa)",
+        "canonical": "oklch(53.1% 0.100 240)",
+        "dark": "#5aa2d0",
+        "tonalRamp": [
+          "oklch(15% 0.025 240)",
+          "oklch(25% 0.050 240)",
+          "oklch(35% 0.075 240)",
+          "oklch(45% 0.100 240)",
+          "oklch(55% 0.100 240)",
+          "oklch(65% 0.088 240)",
+          "oklch(80% 0.050 240)",
+          "oklch(95% 0.013 240)"
+        ]
+      },
+      "sev-informativa-texto": {
+        "role": "secondary",
+        "displayName": "Texto da pulseira informativa",
+        "dark": "#0d1b24"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de página, um por tela, com text-wrap: balance."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de painel e de seção."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido, nomes, etapas do ciclo; algarismos tabulares ligados no body. 1rem = 15px (html)."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Status, prazos, botões, campos, links de ação; títulos da fila em 600."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Cabeçalhos de coluna, código + projeto, responsável."
+      },
+      "label": {
+        "displayName": "Label da pulseira",
+        "purpose": "Exclusivo da pulseira: caixa alta, 0.06em. A pulseira grande usa 13px."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "JetBrains Mono só em códigos de achado, localizações, CWE e passos de reprodução."
+      }
+    },
+    "shadows": [
+      {
+        "name": "camada-flutuante",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Menus e selects do Radix (shadow-md)."
+      },
+      {
+        "name": "dialogo",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Diálogos e submenus (shadow-lg), sobre véu rgb(0 0 0 / 0.5)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entradas, pressão e camadas flutuantes."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Movimento que começa e termina na tela."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Reservada para gavetas."
+      },
+      {
+        "name": "pressao",
+        "value": "transform scale(0.97) 160ms var(--ease-out)",
+        "purpose": "Qualquer elemento pressionável (.pressionavel)."
+      },
+      {
+        "name": "cor",
+        "value": "150ms ease",
+        "purpose": "Hover de fundo, cor e fio."
+      },
+      {
+        "name": "flutuante-entra",
+        "value": "opacity 0 + scale(0.96) 180ms var(--ease-out); sai em 120ms",
+        "purpose": "Select, menu, tooltip, a partir da origem do gatilho."
+      },
+      {
+        "name": "modal",
+        "value": "entra 220ms, sai 150ms, var(--ease-out), scale 0.96",
+        "purpose": "Diálogos centrados e seu véu."
+      },
+      {
+        "name": "evento-entra",
+        "value": "opacity + translateY(6px) 200ms var(--ease-out) via @starting-style",
+        "purpose": "Evento novo no histórico."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "só opacidade e cor",
+        "purpose": "prefers-reduced-motion: reduce remove escala e deslocamento."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container",
+        "value": "1320px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação primária da tela e próxima ação do ciclo.",
+      "html": "<button class=\"ds-btn-primary\">Aprovar verificação</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.25rem; padding: 0.5rem 1rem; border: 0; border-radius: calc(0.5rem - 2px); background: var(--primary, #2f5d57); color: var(--primary-foreground, #fff); font: 500 0.875rem/1.25 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; cursor: pointer; outline: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, box-shadow 150ms ease; } .ds-btn-primary:hover { background: color-mix(in oklab, var(--primary, #2f5d57) 90%, transparent); } .ds-btn-primary:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #2f5d57) 50%, transparent); } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Botão contornado",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ações secundárias: Editar, Reprovar verificação, Anexar evidência.",
+      "html": "<button class=\"ds-btn-outline\">Reprovar verificação</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; height: 2.25rem; padding: 0.5rem 1rem; border: 1px solid var(--border, #dedcd3); border-radius: calc(0.5rem - 2px); background: var(--background, #fafaf7); color: var(--foreground, #1c1f22); font: 500 0.875rem/1.25 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; cursor: pointer; outline: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease; } .ds-btn-outline:hover { background: var(--accent, #e7efec); color: var(--accent-foreground, #1f3f3b); } .ds-btn-outline:focus-visible { border-color: var(--ring, #2f5d57); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #2f5d57) 50%, transparent); } .ds-btn-outline:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campos de formulário e busca.",
+      "html": "<input class=\"ds-input\" placeholder=\"Buscar por código ou título\" />",
+      "css": ".ds-input { height: 2.25rem; width: 100%; padding: 0.25rem 0.75rem; border: 1px solid var(--input, #cbc8bd); border-radius: calc(0.5rem - 2px); background: transparent; color: var(--foreground, #1c1f22); caret-color: var(--primary, #2f5d57); font: 400 0.875rem/1.4 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; outline: none; transition: color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: var(--muted-foreground, #5c6164); } .ds-input:focus-visible { border-color: var(--ring, #2f5d57); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #2f5d57) 50%, transparent); } .ds-input[aria-invalid=true] { border-color: var(--destructive, #b3261e); box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive, #b3261e) 20%, transparent); }"
+    },
+    {
+      "name": "Cabeçalho com abas",
+      "kind": "nav",
+      "refersTo": "cabecalho",
+      "description": "Faixa fixa verde de 3.5rem com marca, abas de texto e conta.",
+      "html": "<header class=\"ds-cab\"><span class=\"ds-cab-marca\"><span class=\"ds-cab-barras\"><span></span><span></span><span></span></span>VulnCase</span><nav class=\"ds-cab-nav\"><a class=\"ds-cab-aba\" aria-current=\"page\" href=\"#\">Painel</a><a class=\"ds-cab-aba\" href=\"#\">Meus achados</a><a class=\"ds-cab-aba\" href=\"#\">Achados</a><a class=\"ds-cab-aba\" href=\"#\">Projetos</a></nav><span class=\"ds-cab-conta\"><span class=\"ds-cab-avatar\">BA</span>Bruno Analista</span></header>",
+      "css": ".ds-cab { display: flex; align-items: center; gap: 1.5rem; height: 3.5rem; padding: 0 2rem; background: var(--cabecalho, #2f5d57); color: var(--cabecalho-foreground, #fff); font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; } .ds-cab-marca { display: inline-flex; align-items: center; gap: 0.625rem; font-weight: 700; font-size: 1.125rem; } .ds-cab-barras { display: flex; flex-direction: column; gap: 3px; } .ds-cab-barras span { height: 5px; border-radius: 9999px; } .ds-cab-barras span:nth-child(1) { width: 24px; background: var(--sev-critica, #c62337); } .ds-cab-barras span:nth-child(2) { width: 18px; background: var(--sev-alta, #ef7036); } .ds-cab-barras span:nth-child(3) { width: 12px; background: var(--sev-media, #f2c230); } .ds-cab-nav { display: flex; align-self: stretch; gap: 0.25rem; } .ds-cab-aba { display: flex; align-items: center; padding: 0 0.75rem; border-bottom: 3px solid transparent; color: var(--cabecalho-suave, #c9ddd8); font-size: 15px; font-weight: 600; text-decoration: none; outline: none; transition: color 150ms ease; } .ds-cab-aba:hover { color: var(--cabecalho-foreground, #fff); } .ds-cab-aba:focus-visible { background: rgb(255 255 255 / 0.1); } .ds-cab-aba[aria-current=page] { color: var(--cabecalho-foreground, #fff); border-bottom-color: var(--cabecalho-foreground, #fff); } .ds-cab-conta { margin-left: auto; display: inline-flex; align-items: center; gap: 0.625rem; font-size: 0.875rem; font-weight: 600; } .ds-cab-avatar { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9999px; background: var(--cabecalho-foreground, #fff); color: var(--cabecalho, #2f5d57); font-size: 0.75rem; font-weight: 700; }"
+    },
+    {
+      "name": "Pulseira de triagem",
+      "kind": "chip",
+      "refersTo": "pulseira-critica",
+      "description": "Assinatura do sistema: severidade em cápsula sólida, caixa alta, cor de Manchester.",
+      "html": "<span class=\"ds-pulseira ds-sev-critica\">Crítica</span> <span class=\"ds-pulseira ds-sev-alta\">Alta</span> <span class=\"ds-pulseira ds-sev-media\">Média</span> <span class=\"ds-pulseira ds-sev-baixa\">Baixa</span> <span class=\"ds-pulseira ds-sev-informativa\">Informativa</span>",
+      "css": ".ds-pulseira { display: inline-flex; align-items: center; justify-content: center; height: 22px; min-width: 88px; padding: 0 0.625rem; border-radius: 9999px; font: 700 11px/1 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; } .ds-sev-critica { background: var(--sev-critica, #c62337); color: var(--sev-critica-texto, #fff); } .ds-sev-alta { background: var(--sev-alta, #ef7036); color: var(--sev-alta-texto, #1c1f22); } .ds-sev-media { background: var(--sev-media, #f2c230); color: var(--sev-media-texto, #1c1f22); } .ds-sev-baixa { background: var(--sev-baixa, #2e7d47); color: var(--sev-baixa-texto, #fff); } .ds-sev-informativa { background: var(--sev-informativa, #2a73a0); color: var(--sev-informativa-texto, #fff); }"
+    },
+    {
+      "name": "Pulseira contornada",
+      "kind": "chip",
+      "refersTo": "pulseira-critica",
+      "description": "Linhas de achados encerrados e chips de filtro de severidade inativos (o ativo é a pulseira sólida): contorno de 2px na cor da severidade, sem preenchimento, texto em tinta.",
+      "html": "<span class=\"ds-pulseira-enc ds-enc-critica\">Crítica</span> <span class=\"ds-pulseira-enc ds-enc-media\">Média</span>",
+      "css": ".ds-pulseira-enc { display: inline-flex; align-items: center; justify-content: center; height: 22px; min-width: 88px; padding: 0 0.625rem; border: 2px solid; border-radius: 9999px; background: transparent; color: var(--foreground, #1c1f22); font: 700 11px/1 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; } .ds-enc-critica { border-color: var(--sev-critica, #c62337); } .ds-enc-media { border-color: var(--sev-media, #f2c230); }"
+    },
+    {
+      "name": "Status do ciclo",
+      "kind": "custom",
+      "refersTo": "status",
+      "description": "Etapa por pontos de progresso em tinta, nunca por cor.",
+      "html": "<span class=\"ds-status\"><span class=\"ds-status-pontos\"><span class=\"on\"></span><span class=\"on\"></span><span></span></span>Em correção</span>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--foreground, #1c1f22); font: 400 0.875rem/1.4 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; white-space: nowrap; } .ds-status-pontos { display: flex; gap: 3px; } .ds-status-pontos span { width: 7px; height: 7px; border-radius: 9999px; border: 1px solid color-mix(in oklab, var(--foreground, #1c1f22) 70%, transparent); } .ds-status-pontos span.on { border-color: var(--foreground, #1c1f22); background: var(--foreground, #1c1f22); }"
+    },
+    {
+      "name": "Pílula de pendência",
+      "kind": "chip",
+      "refersTo": "pendencia",
+      "description": "Atalho para lista filtrada de vencidos ou sem responsável.",
+      "html": "<a class=\"ds-pendencia\" href=\"#\"><b>4</b> vencidos <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-pendencia { display: inline-flex; align-items: center; gap: 0.375rem; height: 2rem; padding: 0 0.75rem; border: 1px solid color-mix(in oklab, var(--destructive, #b3261e) 40%, transparent); border-radius: 9999px; color: var(--destructive, #b3261e); font: 400 0.875rem/1 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; text-decoration: none; outline: none; transition: background-color 150ms ease; } .ds-pendencia b { font-weight: 700; font-variant-numeric: tabular-nums; } .ds-pendencia:hover { background: color-mix(in oklab, var(--destructive, #b3261e) 10%, transparent); } .ds-pendencia:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #2f5d57) 50%, transparent); }"
+    },
+    {
+      "name": "Painel com fila",
+      "kind": "card",
+      "refersTo": "painel",
+      "description": "A fila: única folha branca do painel, sem sombra, linhas divididas por fio.",
+      "html": "<section class=\"ds-painel\"><h2 class=\"ds-painel-titulo\">Abertos por gravidade e prazo</h2><ol class=\"ds-fila\"><li><span class=\"ds-pulseira ds-sev-critica\">Crítica</span><span><b>Senhas armazenadas sem hash</b><small><code>COD-0002</code> · Revisão de código</small></span><span class=\"ds-vencido\">Vencido há 1 dia</span></li><li><span class=\"ds-pulseira ds-sev-alta\">Alta</span><span><b>Rota administrativa sem autorização</b><small><code>WEB-0003</code> · Aplicação web</small></span><span>Vence em 25 dias</span></li></ol></section>",
+      "css": ".ds-painel { background: var(--card, #fff); border: 1px solid var(--border, #dedcd3); border-radius: 0.5rem; overflow: hidden; color: var(--foreground, #1c1f22); font: 400 15px/1.5 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; font-feature-settings: 'tnum' 1; } .ds-painel-titulo { margin: 0; padding: 1.25rem 1.25rem 1rem; font-size: 1rem; font-weight: 700; } .ds-fila { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border, #dedcd3); } .ds-fila li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 150px; align-items: center; gap: 1rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border, #dedcd3); cursor: pointer; transition: background-color 150ms ease; font-size: 0.875rem; } .ds-fila li:hover { background: color-mix(in oklab, var(--muted, #f0efe9) 60%, transparent); } .ds-fila b { display: block; font-weight: 600; font-size: 15px; } .ds-fila small { display: block; font-size: 13px; color: var(--muted-foreground, #5c6164); } .ds-fila code { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; } .ds-vencido { color: var(--destructive, #b3261e); font-weight: 700; } .ds-pulseira { display: inline-flex; align-items: center; justify-content: center; height: 22px; min-width: 88px; padding: 0 0.625rem; border-radius: 9999px; font: 700 11px/1 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; } .ds-sev-critica { background: var(--sev-critica, #c62337); color: var(--sev-critica-texto, #fff); } .ds-sev-alta { background: var(--sev-alta, #ef7036); color: var(--sev-alta-texto, #1c1f22); }"
+    },
+    {
+      "name": "Seção sobre o papel",
+      "kind": "card",
+      "refersTo": "secao",
+      "description": "Bloco lateral do painel: sem cartão, aberto por um fio de 1px.",
+      "html": "<section class=\"ds-secao\"><h2>Ciclo de correção</h2><a href=\"#\"><span>Aberto</span><b>5</b></a><a href=\"#\"><span>Em correção</span><b>2</b></a></section>",
+      "css": ".ds-secao { border-top: 1px solid var(--input, #cbc8bd); padding-top: 1rem; background: var(--background, #fafaf7); color: var(--foreground, #1c1f22); font: 400 15px/1.5 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; font-feature-settings: 'tnum' 1; } .ds-secao h2 { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 700; } .ds-secao a { display: flex; justify-content: space-between; margin: 0 -0.5rem; padding: 0.5rem; border-radius: calc(0.5rem - 2px); color: inherit; text-decoration: none; outline: none; transition: background-color 150ms ease; } .ds-secao a:hover { background: var(--muted, #f0efe9); } .ds-secao a:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #2f5d57) 50%, transparent); } .ds-secao b { font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Prontuário de Triagem",
+    "overview": "O VulnCase se organiza como a fila de um pronto-atendimento que usa o Protocolo de Manchester: a cor da severidade é lida primeiro, o tempo até o prazo depois, e todo o resto fica calmo. A superfície é papel morno com tinta quase preta; o único tom institucional é o verde-prontuário, que veste o cabeçalho, a seleção e a ação primária. A cor forte pertence às pulseiras de severidade, e só a elas.\n\nA densidade é de ferramenta de trabalho diário: linhas de fila com 12 px de respiro vertical, colunas fixas para severidade, etapa e prazo, números tabulares em toda a interface. A estrutura vem de fios de 1 px e da diferença entre o fundo papel e as superfícies brancas, nunca de sombras. A tela recusa a grade de cartões de métricas e o \"cartão branco com borda em tudo\" do SaaS padrão: no painel, só a fila é uma folha branca; contagem por severidade, ciclo de correção e projetos (como leitos) são seções diretamente sobre o papel, separadas por um fio. Cada número leva a uma lista filtrada.\n\nO detalhe de um achado se lê como uma folha de evolução clínica: pulseira grande no topo, faixa das etapas do ciclo com a próxima ação do papel ao lado, e a evolução datada em coluna à esquerda. A entrada divide a tela entre uma coluna verde, que apresenta o produto e mostra as cinco pulseiras como chave de severidade, e o formulário direto sobre o papel.",
+    "keyCharacteristics": [
+      "Pulseira de triagem como assinatura: faixa sólida, caixa alta, cor de Manchester.",
+      "Papel morno, tinta e um único verde institucional; a cor intensa é reservada à severidade.",
+      "Status do ciclo expresso por tinta e forma (pontos de progresso, ícones), nunca por cor.",
+      "Estrutura por fios de 1 px e por fundo; a fila é a única superfície elevada do painel; sombra só em camadas flutuantes.",
+      "Atkinson Hyperlegible Next em tudo; JetBrains Mono só em códigos, localizações e CWE.",
+      "Tema escuro automático por `prefers-color-scheme`, com os mesmos papéis de cor."
+    ],
+    "rules": [
+      {
+        "name": "The Manchester Rule",
+        "body": "As cinco cores de severidade pertencem só à severidade. Status, prazos, botões e gráficos de outra natureza nunca as usam.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-and-Shape Status Rule",
+        "body": "Uma etapa do ciclo se mostra por pontos de progresso em tinta (três pontos, preenchidos até a etapa atual) ou por ícone para os encerrados (corrigido, falso positivo, risco aceito), sempre com rótulo. Nunca por cor.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Always Rule",
+        "body": "Cor nunca carrega significado sozinha: toda pulseira, marcador e barra tem o rótulo por extenso ao lado ou dentro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Literal Rule",
+        "body": "JetBrains Mono só aparece em texto que o usuário copiaria literalmente: código do achado, localização, CWE, passos de reprodução. Nunca em rótulos ou títulos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Caps Rule",
+        "body": "Caixa alta com espaçamento é da pulseira. Nenhum outro rótulo, título ou cabeçalho de coluna usa caixa alta; códigos literais em mono (prefixo de projeto, `WEB-0001`) são caixa alta por serem o próprio dado, não por estilo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Painéis, fila, linhas, campos, botões e cabeçalhos não têm sombra. Se um elemento precisa se destacar, use fundo (branco sobre papel, papel velho sobre branco) ou um fio, nunca sombra.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "Numa tela, só o conteúdo principal vira folha branca com borda (a fila no painel; o cartão do achado e a ficha no detalhe). O resto são seções sobre o papel separadas por fios.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do ordenar qualquer lista de achados por severidade primeiro e prazo depois, com a pulseira na primeira coluna.",
+      "Do usar a pulseira (cápsula sólida, 11px, 700, 0.06em, caixa alta) sempre que a severidade de um achado aparecer isolada.",
+      "Do fazer cada número do painel levar a uma lista filtrada.",
+      "Do separar áreas com fios de 1px e com a troca papel/branco; seções secundárias ficam sobre o papel, abertas por um fio.",
+      "Do usar JetBrains Mono para códigos, localizações e CWE, e Atkinson Hyperlegible Next para todo o resto.",
+      "Do manter algarismos tabulares em contagens, datas e prazos.",
+      "Do escrever prazos em forma relativa (\"Vencido há 3 dias\") com a data abaixo."
+    ],
+    "donts": [
+      "Don't usar as cores de severidade em status, botões, links ou gráficos que não sejam de severidade.",
+      "Don't indicar severidade ou status só por cor; sempre há rótulo.",
+      "Don't montar o painel como grade de cartões de métricas com números grandes, nem envolver cada bloco lateral em cartão.",
+      "Don't pôr sombra em painéis, linhas ou no cabeçalho; sombra só em camadas flutuantes.",
+      "Don't usar caixa alta fora da pulseira.",
+      "Don't usar o vermelho de severidade crítica para indicar vencimento ou erro; isso é o vermelho-alerta.",
+      "Don't introduzir um segundo tom de destaque além do verde-prontuário."
+    ]
+  }
+}

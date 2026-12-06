@@ -200,7 +200,9 @@ const ACHADOS = [
   await foto(davi, '04b-aguardando-verificacao')
   passo(
     4,
-    menu === 'Painel,Achados,Projetos' && acoesOutro === 0 && acoesProprio === 'Concluir correção',
+    menu === 'Painel,Meus achados,Achados,Projetos' &&
+      acoesOutro === 0 &&
+      acoesProprio === 'Concluir correção',
     `menu do desenvolvedor: ${menu}; ações em achado não atribuído: ${acoesOutro}; no próprio: ${acoesProprio}; ${reg[0].codigo} movido para Aguardando verificação`,
   )
 
@@ -224,7 +226,6 @@ const ACHADOS = [
   // 6
   await ana.goto(`${BASE}/projetos/${projetoId}`)
   await ana.waitForSelector('[data-segmento]')
-  await ana.waitForTimeout(800) // fim da animação de revelação da faixa
   const texto = async (sel) => (await ana.locator(sel).first().innerText()).trim()
   // total, abertos, sem responsável, vencidos
   const valores = [

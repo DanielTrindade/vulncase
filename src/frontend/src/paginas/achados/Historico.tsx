@@ -19,7 +19,7 @@ import {
 import type { TipoEvento } from '@vulncase/compartilhado'
 import { mensagemDeErro } from '@/api/cliente'
 import { useComentar, useHistorico, type EventoHistorico } from '@/api/achados'
-import { formatarData, formatarDataHora } from '@/componentes/datas'
+import { formatarData } from '@/componentes/datas'
 import { Carregando, MensagemErro } from '@/componentes/estado'
 import { Button } from '@/componentes/ui/button'
 import { FieldError } from '@/componentes/ui/field'
@@ -105,10 +105,7 @@ function FormularioComentario({ achadoId }: { achadoId: string }) {
     }
   }
   return (
-    <form
-      className="comentario-novo mt-2 grid gap-2 border-t pt-4"
-      onSubmit={(e) => void aoEnviar(e)}
-    >
+    <form className="comentario-novo mt-4 grid gap-2" onSubmit={(e) => void aoEnviar(e)}>
       <label htmlFor="comentario" className="sr-only">
         Comentário
       </label>
@@ -122,12 +119,7 @@ function FormularioComentario({ achadoId }: { achadoId: string }) {
       />
       {comentar.isError && <FieldError>{mensagemDeErro(comentar.error)}</FieldError>}
       <div>
-        <Button
-          type="submit"
-          variant="outline"
-          size="sm"
-          disabled={!texto.trim() || comentar.isPending}
-        >
+        <Button type="submit" variant="outline" disabled={!texto.trim() || comentar.isPending}>
           {comentar.isPending && <Spinner />}
           Comentar
         </Button>
@@ -150,56 +142,60 @@ export function Historico({
   if (historico.isPending) return <Carregando />
   if (historico.isError) return <MensagemErro erro={historico.error} />
 
+  const dia = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' })
+  const hora = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' })
+
   return (
     <>
-      <ol className="relative grid gap-5">
-        {historico.data.map((e, i) => {
+      <ol className="divide-y border-y">
+        {historico.data.map((e) => {
           const Icone = ICONES[e.tipo]
           const novo = iniciais !== null && !iniciais.has(e.id)
+          const destaque = e.tipo === 'Transicao' || e.tipo === 'Comentario'
           return (
             <li
               key={e.id}
               data-evento={e.tipo}
               className={cn(
-                'linha-tempo__item relative grid grid-cols-[28px_1fr] gap-3',
+                'linha-tempo__item grid grid-cols-[88px_minmax(0,1fr)] gap-4 py-3 sm:grid-cols-[104px_minmax(0,1fr)]',
                 novo && 'evento-entra',
               )}
             >
-              {i < historico.data.length - 1 && (
-                <span
-                  aria-hidden
-                  className="absolute top-8 bottom-[-16px] left-[13.5px] w-px bg-border"
-                />
-              )}
-              <span
-                className={cn(
-                  'relative flex size-7 items-center justify-center rounded-full border bg-card text-muted-foreground',
-                  e.tipo === 'Transicao' && 'border-primary/40 text-primary',
-                  e.tipo === 'Comentario' && 'border-primary/40 bg-primary/5 text-primary',
-                )}
+              <time
+                className="pt-0.5 text-[13px] leading-snug tabular-nums"
+                dateTime={String(e.ocorridoEm)}
               >
-                <Icone className="size-3.5" />
-              </span>
-              <div className="min-w-0 pt-0.5">
-                <p className="linha-tempo__cabecalho text-sm">
-                  <span className="font-semibold">{e.autor.nome}</span> {descrever(e)}
+                <span className="block font-semibold">{dia.format(new Date(e.ocorridoEm))}</span>
+                <span className="block text-muted-foreground">
+                  {hora.format(new Date(e.ocorridoEm))}
+                </span>
+              </time>
+              <div className="min-w-0">
+                <p className="linha-tempo__cabecalho flex gap-2 text-[15px]">
+                  <Icone
+                    aria-hidden
+                    className={cn(
+                      'mt-1 size-4 shrink-0',
+                      destaque ? 'text-primary' : 'text-muted-foreground',
+                    )}
+                  />
+                  <span>
+                    <span className="font-bold">{e.autor.nome}</span> {descrever(e)}
+                  </span>
                 </p>
                 {e.tipo === 'Comentario' && e.valorNovo && (
-                  <p className="linha-tempo__comentario texto-pre mt-2 rounded-md bg-muted px-3 py-2 text-sm">
+                  <p className="linha-tempo__comentario texto-pre mt-2 rounded-md bg-accent px-3.5 py-2.5 text-[15px] text-accent-foreground">
                     {e.valorNovo}
                   </p>
                 )}
                 {e.justificativa && (
-                  <blockquote className="linha-tempo__justificativa texto-pre mt-2 border-l-2 border-primary/40 pl-3 text-sm text-muted-foreground">
+                  <p className="linha-tempo__justificativa texto-pre mt-2 rounded-md bg-muted px-3.5 py-2.5 text-[15px]">
+                    <span className="mb-0.5 block text-[13px] text-muted-foreground">
+                      Justificativa
+                    </span>
                     {e.justificativa}
-                  </blockquote>
+                  </p>
                 )}
-                <time
-                  className="mt-1 block text-xs text-muted-foreground tabular-nums"
-                  dateTime={String(e.ocorridoEm)}
-                >
-                  {formatarDataHora(e.ocorridoEm)}
-                </time>
               </div>
             </li>
           )

@@ -3,7 +3,9 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 import { CircleAlertIcon } from 'lucide-react'
 import { ErroApi } from '@/api/cliente'
 import { useSessao } from '@/auth/sessao'
+import { SEVERIDADES } from '@vulncase/compartilhado'
 import { Marca } from '@/componentes/marca'
+import { Pulseira } from '@/componentes/selos'
 import { Alert, AlertDescription } from '@/componentes/ui/alert'
 import { Button } from '@/componentes/ui/button'
 import { Field, FieldGroup, FieldLabel } from '@/componentes/ui/field'
@@ -19,15 +21,6 @@ function mensagemEntrada(err: unknown): string {
   }
   return 'Não foi possível entrar. Verifique a conexão e tente de novo.'
 }
-
-/** Escala de severidade usada como elemento gráfico da entrada (docs/09). */
-const ESCALA = [
-  { rotulo: 'Crítica', cor: 'bg-sev-critica', largura: 'w-full' },
-  { rotulo: 'Alta', cor: 'bg-sev-alta', largura: 'w-[82%]' },
-  { rotulo: 'Média', cor: 'bg-sev-media', largura: 'w-[64%]' },
-  { rotulo: 'Baixa', cor: 'bg-sev-baixa', largura: 'w-[46%]' },
-  { rotulo: 'Informativa', cor: 'bg-sev-informativa', largura: 'w-[28%]' },
-]
 
 export function PaginaEntrar() {
   const { usuario, entrar } = useSessao()
@@ -58,32 +51,34 @@ export function PaginaEntrar() {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1fr_minmax(420px,520px)]">
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-primary p-12 text-primary-foreground lg:flex">
-        <Marca className="text-lg text-primary-foreground" />
-        <div className="max-w-md">
-          <p className="text-[34px] leading-[1.15] font-semibold tracking-[-0.02em]">
-            Cada achado registrado, priorizado e acompanhado até a correção.
+    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <section className="flex flex-col bg-cabecalho px-6 py-6 text-cabecalho-foreground md:px-12 md:py-10">
+        <Marca />
+        <div className="mt-8 max-w-[440px] lg:mt-auto">
+          <p className="text-[26px] leading-tight font-bold tracking-[-0.015em] md:text-[32px]">
+            Cada achado na fila certa: o mais grave e o mais atrasado primeiro.
           </p>
-          <div aria-hidden className="mt-10 space-y-2.5">
-            {ESCALA.map((s) => (
-              <div key={s.rotulo} className="grid grid-cols-[6rem_1fr] items-center gap-4">
-                <span className="text-sm text-primary-foreground/75">{s.rotulo}</span>
-                <span
-                  className={`block h-2 rounded-full ${s.cor} ${s.largura} ring-1 ring-primary-foreground/20`}
-                />
-              </div>
+          <p className="mt-4 text-[15px] leading-relaxed text-cabecalho-suave">
+            Registre, atribua e acompanhe a correção dos achados de segurança da equipe, com o
+            histórico de cada decisão.
+          </p>
+          <ul aria-label="Escala de severidade" className="mt-6 flex flex-wrap gap-2 lg:mt-8">
+            {SEVERIDADES.map((s) => (
+              <li key={s}>
+                <Pulseira severidade={s} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-        <p className="text-sm text-primary-foreground/70">Projeto Integrador ICC330, UFAM</p>
+        <p className="mt-6 text-[13px] text-cabecalho-suave lg:mt-auto">
+          Projeto Integrador ICC330, UFAM
+        </p>
       </section>
 
-      <section className="flex items-center justify-center p-6 sm:p-12">
-        <form className="w-full max-w-sm" onSubmit={(e) => void aoEnviar(e)} noValidate>
-          <Marca className="mb-10 text-lg lg:hidden" />
-          <h1 className="text-[26px] font-semibold tracking-[-0.01em]">Entrar</h1>
-          <p className="mt-1 mb-8 text-sm text-muted-foreground">
+      <main className="flex items-center px-6 py-12 md:px-16">
+        <form className="w-full max-w-[380px]" onSubmit={(e) => void aoEnviar(e)} noValidate>
+          <h1 className="text-[28px] leading-tight font-bold tracking-[-0.015em]">Entrar</h1>
+          <p className="mt-1.5 mb-7 text-[15px] text-muted-foreground">
             Use o e-mail e a senha cadastrados pelo administrador.
           </p>
           <FieldGroup className="gap-5">
@@ -103,6 +98,7 @@ export function PaginaEntrar() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoFocus
+                className="h-10 bg-card"
               />
             </Field>
             <Field>
@@ -114,6 +110,7 @@ export function PaginaEntrar() {
                 required
                 value={senha}
                 onChange={(e) => setSenha(e.target.value)}
+                className="h-10 bg-card"
               />
             </Field>
             <Button type="submit" size="lg" className="w-full" disabled={enviando}>
@@ -122,7 +119,7 @@ export function PaginaEntrar() {
             </Button>
           </FieldGroup>
         </form>
-      </section>
+      </main>
     </div>
   )
 }

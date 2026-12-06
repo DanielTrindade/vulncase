@@ -43,7 +43,7 @@ function ehImagem(e: Evidencia): boolean {
   return e.tipoConteudo === 'image/png' || e.tipoConteudo === 'image/jpeg'
 }
 
-function FormularioEnvio({ achadoId }: { achadoId: string }) {
+function FormularioEnvio({ achadoId, aoFechar }: { achadoId: string; aoFechar: () => void }) {
   const enviar = useEnviarEvidencia(achadoId)
   const entrada = useRef<HTMLInputElement>(null)
   const [arquivo, setArquivo] = useState<File | null>(null)
@@ -73,16 +73,14 @@ function FormularioEnvio({ achadoId }: { achadoId: string }) {
       setArquivo(null)
       setDescricao('')
       if (entrada.current) entrada.current.value = ''
+      aoFechar()
     } catch (err) {
       setErro(mensagemEnvio(err))
     }
   }
 
   return (
-    <form
-      className="envio-evidencia mt-4 grid gap-3 border-t pt-4"
-      onSubmit={(e) => void aoEnviar(e)}
-    >
+    <form className="envio-evidencia mt-4 grid gap-3" onSubmit={(e) => void aoEnviar(e)}>
       {erro && (
         <Alert variant="destructive">
           <CircleAlertIcon />
@@ -136,6 +134,9 @@ function FormularioEnvio({ achadoId }: { achadoId: string }) {
             onChange={(e) => setDescricao(e.target.value)}
           />
         </div>
+        <Button type="button" variant="ghost" onClick={aoFechar}>
+          Cancelar
+        </Button>
         <Button type="submit" disabled={!arquivo || enviar.isPending}>
           {enviar.isPending && <Spinner />}
           Anexar evidência
@@ -151,22 +152,43 @@ export function Evidencias({ achado }: { achado: Achado }) {
   const evidencias = useEvidencias(achado.id)
   const remover = useRemoverEvidencia(achado.id)
   const [alvo, setAlvo] = useState<Evidencia | null>(null)
+  const [enviando, setEnviando] = useState(false)
   const aberto = achado.encerradoEm === null && !achado.projeto.arquivado
 
   const podeRemover = (e: Evidencia) =>
     aberto && (temPapel('Analista', 'Administrador') || e.enviadaPor.id === eu.id)
 
   return (
-    <section className="rounded-lg border bg-card p-5 md:p-6">
-      <h2 className="mb-4 text-base font-semibold">Evidências</h2>
+    <section className="p-5 md:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-base font-bold">
+          Evidências
+          {evidencias.data && evidencias.data.length > 0 && (
+            <span className="ml-2 font-normal text-muted-foreground tabular-nums">
+              {evidencias.data.length}
+            </span>
+          )}
+        </h2>
+        {achado.acoes.anexarEvidencia && !enviando && (
+          <Button variant="outline" size="sm" onClick={() => setEnviando(true)}>
+            <UploadIcon />
+            Anexar evidência
+          </Button>
+        )}
+      </div>
       {evidencias.isPending ? (
         <Carregando />
       ) : evidencias.isError ? (
         <MensagemErro erro={evidencias.error} />
       ) : evidencias.data.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Nenhuma evidência anexada.</p>
+        !enviando && (
+          <p className="mt-2 text-[15px] text-muted-foreground">
+            Nenhuma evidência anexada. Capturas, PDFs, logs e arquivos .pcap ajudam a verificar a
+            correção.
+          </p>
+        )
       ) : (
-        <ul className="grid gap-2">
+        <ul className="mt-4 grid gap-2">
           {evidencias.data.map((e) => {
             const url = `/api/evidencias/${e.id}/download`
             return (
@@ -232,7 +254,9 @@ export function Evidencias({ achado }: { achado: Achado }) {
         </ul>
       )}
 
-      {achado.acoes.anexarEvidencia && <FormularioEnvio achadoId={achado.id} />}
+      {achado.acoes.anexarEvidencia && enviando && (
+        <FormularioEnvio achadoId={achado.id} aoFechar={() => setEnviando(false)} />
+      )}
 
       <DialogoConfirmacao
         aberto={alvo !== null}

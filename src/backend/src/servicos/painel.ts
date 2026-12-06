@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray, isNull, type SQL } from 'drizzle-orm'
+import { and, asc, count, desc, eq, inArray, isNull, sql, type SQL } from 'drizzle-orm'
 import {
   SEVERIDADES,
   STATUS_ACHADO,
@@ -21,7 +21,8 @@ function zerado<K extends string>(chaves: readonly K[]): Record<K, number> {
 
 /**
  * Indicadores do UC09 (RF27, RF28). Toda a agregação é feita no banco com GROUP BY e
- * COUNT; apenas os dez achados mais graves são carregados.
+ * COUNT; apenas os dez primeiros da fila (severidade, depois data-limite mais próxima) são
+ * carregados.
  */
 async function calcularIndicadores(db: BancoDados, escopo: SQL) {
   const hoje = hojeUtc()
@@ -74,7 +75,13 @@ async function calcularIndicadores(db: BancoDados, escopo: SQL) {
     .innerJoin(projetos, eq(projetos.id, achados.projetoId))
     .leftJoin(usuarios, eq(usuarios.id, achados.responsavelId))
     .where(and(escopo, naoEncerrado))
-    .orderBy(desc(pesoSeveridade), asc(achados.criadoEm), asc(achados.codigo))
+    .orderBy(
+      desc(pesoSeveridade),
+      sql`${achados.dataLimite} IS NULL`,
+      asc(achados.dataLimite),
+      asc(achados.criadoEm),
+      asc(achados.codigo),
+    )
     .limit(10)
 
   return {

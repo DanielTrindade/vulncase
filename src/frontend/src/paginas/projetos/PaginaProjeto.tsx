@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import { DownloadIcon, FileTextIcon, ListChecksIcon, PencilIcon, PlusIcon } from 'lucide-react'
+import { ChevronDownIcon, DownloadIcon, FileTextIcon, PencilIcon, PlusIcon } from 'lucide-react'
 import { usePainelProjeto } from '@/api/painel'
 import { useProjeto } from '@/api/projetos'
 import { useSessao } from '@/auth/sessao'
@@ -8,6 +8,12 @@ import { Carregando, MensagemErro } from '@/componentes/estado'
 import { PainelIndicadores } from '@/componentes/painel'
 import { Badge } from '@/componentes/ui/badge'
 import { Button } from '@/componentes/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/componentes/ui/dropdown-menu'
 import { Ativos } from './Ativos'
 
 export function PaginaProjeto() {
@@ -30,7 +36,7 @@ export function PaginaProjeto() {
         }
         titulo={
           <span className="flex flex-wrap items-center gap-3">
-            <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-lg text-primary">
+            <span className="rounded-md bg-accent px-2 py-0.5 font-mono text-lg text-accent-foreground">
               {p.prefixo}
             </span>
             {p.nome}
@@ -40,24 +46,28 @@ export function PaginaProjeto() {
         descricao={`Responsável técnico: ${p.responsavelTecnico.nome}`}
         acoes={
           <>
-            <Button asChild variant="outline">
-              <Link to={`/achados?projetoId=${p.id}`}>
-                <ListChecksIcon />
-                Ver achados
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <a href={`/api/projetos/${p.id}/relatorio.csv`} download>
-                <DownloadIcon />
-                Exportar CSV
-              </a>
-            </Button>
-            <Button asChild variant="outline">
-              <a href={`/api/projetos/${p.id}/relatorio.pdf`} download>
-                <FileTextIcon />
-                Relatório PDF
-              </a>
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">
+                  Relatórios
+                  <ChevronDownIcon className="-mr-1" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem asChild>
+                  <a href={`/api/projetos/${p.id}/relatorio.csv`} download>
+                    <DownloadIcon />
+                    Exportar CSV
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href={`/api/projetos/${p.id}/relatorio.pdf`} download>
+                    <FileTextIcon />
+                    Relatório em PDF
+                  </a>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             {podeGerenciar && (
               <>
                 <Button asChild variant="outline">
@@ -69,7 +79,7 @@ export function PaginaProjeto() {
                 <Button asChild>
                   <Link to={`/projetos/${p.id}/achados/novo`}>
                     <PlusIcon />
-                    Novo achado
+                    Registrar achado
                   </Link>
                 </Button>
               </>
