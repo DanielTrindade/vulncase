@@ -1,0 +1,358 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Tema escuro segue a preferência do sistema (sem alternância manual). */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/*
+ * Tokens do design (src/frontend/DESIGN.md). Os nomes seguem o shadcn/ui para que os
+ * componentes funcionem sem alteração; os valores são próprios do VulnCase.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: #fafaf7;
+  --foreground: #1c1f22;
+  --card: #ffffff;
+  --card-foreground: #1c1f22;
+  --popover: #ffffff;
+  --popover-foreground: #1c1f22;
+  --primary: #2f5d57;
+  --primary-foreground: #ffffff;
+  --secondary: #ebe9e2;
+  --secondary-foreground: #1c1f22;
+  --muted: #f0efe9;
+  --muted-foreground: #5c6164;
+  --accent: #e7efec;
+  --accent-foreground: #1f3f3b;
+  --destructive: #b3261e;
+  --border: #dedcd3;
+  --input: #cbc8bd;
+  --ring: #2f5d57;
+
+  --cabecalho: #2f5d57;
+  --cabecalho-foreground: #ffffff;
+  --cabecalho-suave: #c9ddd8;
+
+  /* Pulseiras de triagem (Protocolo de Manchester): fundo e texto de cada severidade. */
+  --sev-critica: #c62337;
+  --sev-critica-texto: #ffffff;
+  --sev-alta: #ef7036;
+  --sev-alta-texto: #1c1f22;
+  --sev-media: #f2c230;
+  --sev-media-texto: #1c1f22;
+  --sev-baixa: #2e7d47;
+  --sev-baixa-texto: #ffffff;
+  --sev-informativa: #2a73a0;
+  --sev-informativa-texto: #ffffff;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #131615;
+    --foreground: #e6e8e3;
+    --card: #1b1f1e;
+    --card-foreground: #e6e8e3;
+    --popover: #212625;
+    --popover-foreground: #e6e8e3;
+    --primary: #7cc0b2;
+    --primary-foreground: #0f2421;
+    --secondary: #262b2a;
+    --secondary-foreground: #e6e8e3;
+    --muted: #202524;
+    --muted-foreground: #a3aaa6;
+    --accent: #23302d;
+    --accent-foreground: #cfe7e1;
+    --destructive: #f2867c;
+    --border: #2d3331;
+    --input: #3a413f;
+    --ring: #7cc0b2;
+
+    --cabecalho: #1d3b37;
+    --cabecalho-foreground: #f1f5f3;
+    --cabecalho-suave: #a9c7c0;
+
+    --sev-critica: #e04a5b;
+    --sev-critica-texto: #ffffff;
+    --sev-alta: #f2864f;
+    --sev-alta-texto: #1c1f22;
+    --sev-media: #f2c94c;
+    --sev-media-texto: #1c1f22;
+    --sev-baixa: #4fae6c;
+    --sev-baixa-texto: #0f1f14;
+    --sev-informativa: #5aa2d0;
+    --sev-informativa-texto: #0d1b24;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cabecalho: var(--cabecalho);
+  --color-cabecalho-foreground: var(--cabecalho-foreground);
+  --color-cabecalho-suave: var(--cabecalho-suave);
+
+  --color-sev-critica: var(--sev-critica);
+  --color-sev-alta: var(--sev-alta);
+  --color-sev-media: var(--sev-media);
+  --color-sev-baixa: var(--sev-baixa);
+  --color-sev-informativa: var(--sev-informativa);
+  --color-sev-critica-texto: var(--sev-critica-texto);
+  --color-sev-alta-texto: var(--sev-alta-texto);
+  --color-sev-media-texto: var(--sev-media-texto);
+  --color-sev-baixa-texto: var(--sev-baixa-texto);
+  --color-sev-informativa-texto: var(--sev-informativa-texto);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: 15px;
+    scrollbar-color: var(--input) transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'tnum' 1; /* algarismos tabulares: contagens e datas alinham */
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  input,
+  textarea {
+    caret-color: var(--primary);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Movimento (docs/09, seção 4; STANDARDS.md de Emil Kowalski)
+ * ------------------------------------------------------------------------- */
+
+/* Pressão: qualquer elemento pressionável responde em 160ms. */
+@layer components {
+  .pressionavel {
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .pressionavel:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+/*
+ * Camadas flutuantes do Radix (select, menu, tooltip): entram a partir do gatilho,
+ * nunca de scale(0), e saem mais rápido do que entram.
+ */
+@layer components {
+  .flutuante {
+    transform-origin: var(
+      --radix-select-content-transform-origin,
+      var(
+        --radix-dropdown-menu-content-transform-origin,
+        var(--radix-tooltip-content-transform-origin, center)
+      )
+    );
+  }
+  .flutuante[data-state='open'],
+  .flutuante[data-state='delayed-open'],
+  .flutuante[data-state='instant-open'] {
+    animation: flutuante-entra 180ms var(--ease-out);
+  }
+  .flutuante[data-state='closed'] {
+    animation: flutuante-sai 120ms var(--ease-out);
+  }
+  /* Tooltip seguinte abre sem animação (skip delay). */
+  .flutuante[data-state='instant-open'] {
+    animation: none;
+  }
+
+  .modal-fundo[data-state='open'] {
+    animation: fundo-entra 220ms var(--ease-out);
+  }
+  .modal-fundo[data-state='closed'] {
+    animation: fundo-sai 150ms var(--ease-out);
+  }
+  /* Diálogos ficam centralizados: origem no centro (exceção documentada). */
+  .modal[data-state='open'] {
+    animation: modal-entra 220ms var(--ease-out);
+  }
+  .modal[data-state='closed'] {
+    animation: modal-sai 150ms var(--ease-out);
+  }
+}
+
+@keyframes flutuante-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes flutuante-sai {
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes fundo-entra {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fundo-sai {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes modal-entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+}
+@keyframes modal-sai {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+/* Hover com movimento só em dispositivos com mouse. */
+@media (hover: none) {
+  .so-mouse-hover:hover {
+    background-color: inherit;
+  }
+}
+
+/* Movimento reduzido: sem escala nem posição; restam opacidade e cor. */
+@media (prefers-reduced-motion: reduce) {
+  .pressionavel:active:not(:disabled) {
+    transform: none;
+  }
+  .flutuante[data-state],
+  .modal-fundo[data-state] {
+    animation-name: so-opacidade;
+  }
+  .flutuante[data-state='closed'],
+  .modal-fundo[data-state='closed'] {
+    animation-direction: reverse;
+  }
+  .modal[data-state='open'] {
+    animation: modal-opacidade 150ms ease;
+  }
+  .modal[data-state='closed'] {
+    animation: modal-opacidade 120ms ease reverse;
+  }
+}
+@keyframes so-opacidade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modal-opacidade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+  to {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Texto cadastrado: sempre como texto, preservando quebras de linha (RNF09). */
+.texto-pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Sonner: cores pelos tokens (sem style inline, por causa da CSP). */
+[data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-text: var(--popover-foreground);
+  --normal-border: var(--border);
+  --border-radius: var(--radius);
+  font-family: var(--font-sans);
+}
+
+/*
+ * Trava de rolagem do Radix (react-remove-scroll), equivalente à regra que ele injetaria
+ * em <style>. Ver src/lib/sem-estilo-inline.ts.
+ */
+body[data-scroll-locked] {
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+}
+
+/* Evento novo no histórico: entra respondendo à ação (@starting-style, sem JS). */
+.evento-entra {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evento-entra {
+    transition: opacity 150ms ease;
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
+/* Substitui o <style> que o Radix Select injetaria (removido no build, ver vite.config.ts). */
+[data-radix-select-viewport] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+[data-radix-select-viewport]::-webkit-scrollbar {
+  display: none;
+}
