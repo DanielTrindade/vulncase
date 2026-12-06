@@ -12,3 +12,5 @@ evidencias/
 # Editores
 .idea/
 .vscode/
+# Cache local do impeccable
+**/.impeccable/hook.cache.json
