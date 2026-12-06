@@ -23,7 +23,7 @@ env:
   # renovate: datasource=docker depName=zaproxy/zap-stable
   ZAP_VERSAO: 2.17.1
   # renovate: datasource=docker depName=zricethezav/gitleaks
-  GITLEAKS_VERSAO: v8.28.0
+  GITLEAKS_VERSAO: v8.30.1
   # renovate: datasource=github-releases depName=opengrep/opengrep
   OPENGREP_VERSAO: v2.1.0
   OPENGREP_SHA256: d6a68a84c01a3d8ee933f60847decf1b4d0fd7791a26833b32b95922baf28974
