@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '0 9 * * 1'
   workflow_dispatch:
+    inputs:
+      nivel_log:
+        description: Nível de log do Renovate
+        type: choice
+        options: [info, debug]
+        default: info
 
 permissions:
   contents: read
@@ -19,8 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Renovate auto-hospedado (AGPL-3.0). O token é um fine-grained PAT restrito a este
-      # repositório, com permissão de leitura e escrita em Contents, Pull requests,
-      # Issues e Workflows, guardado no segredo RENOVATE_TOKEN.
+      # repositório, com leitura e escrita em Contents, Pull requests, Issues, Workflows e
+      # Commit statuses, guardado no segredo RENOVATE_TOKEN.
       - uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -28,3 +34,4 @@ jobs:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           RENOVATE_ONBOARDING: 'false'
           RENOVATE_PLATFORM_COMMIT: 'enabled'
+          LOG_LEVEL: ${{ inputs.nivel_log || 'info' }}
