@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "timezone": "America/Manaus",
+  "schedule": ["before 7am on monday"],
+  "labels": ["infra"],
+  "prConcurrentLimit": 5,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "labels": ["infra", "seguranca"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 7am on the first day of the month"]
+  },
+  "packageRules": [
+    {
+      "description": "Atualizações menores e de correção das dependências do pnpm num único PR.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dependências (menores e correções)"
+    },
+    {
+      "description": "GitHub Actions e ferramentas do CI num único PR.",
+      "matchManagers": ["github-actions", "custom.regex"],
+      "groupName": "ferramentas do CI"
+    },
+    {
+      "description": "O hash do binário do Opengrep precisa ser atualizado à mão junto com a versão.",
+      "matchDepNames": ["opengrep/opengrep"],
+      "prBodyNotes": [
+        "Atualize `OPENGREP_SHA256` em `.github/workflows/ci.yml` com o `sha256sum` do binário `opengrep_linux_x86` desta versão."
+      ]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versões das ferramentas do CI anotadas com comentários renovate:.",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)\\s+[A-Z_]+_VERSAO: (?<currentValue>\\S+)"
+      ]
+    }
+  ]
+}

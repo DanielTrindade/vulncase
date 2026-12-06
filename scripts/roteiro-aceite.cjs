@@ -17,12 +17,18 @@ function passo(n, ok, detalhe) {
 async function foto(p, nome) {
   await p.screenshot({ path: `${DIR}/${nome}.jpg`, type: 'jpeg', quality: 80, fullPage: true })
 }
+const violacoesCsp = []
 async function novoContexto(b) {
-  return b.newContext({
+  const ctx = await b.newContext({
     ignoreHTTPSErrors: true,
     deviceScaleFactor: 2,
     viewport: { width: 1280, height: 800 },
   })
+  ctx.on('console', (m) => {
+    if (m.type() === 'error' && m.text().includes('Content Security Policy'))
+      violacoesCsp.push(m.text().slice(0, 200))
+  })
+  return ctx
 }
 async function entrar(p, email, senha) {
   await p.goto(BASE + '/entrar')
@@ -303,7 +309,11 @@ const ACHADOS = [
     `POST /api/achados/{id}/transicoes (FalsoPositivo) → ${r1.status()} ${JSON.stringify(await r1.json())}; POST /api/projetos → ${r2.status()}`,
   )
 
-  if (resultado.some((r) => !r.ok)) process.exitCode = 1
+  if (violacoesCsp.length > 0) {
+    console.log(`VIOLAÇÕES DE CSP: ${violacoesCsp.length}`)
+    for (const v of new Set(violacoesCsp)) console.log(`  ${v}`)
+  } else console.log('VIOLAÇÕES DE CSP: 0')
+  if (resultado.some((r) => !r.ok) || violacoesCsp.length > 0) process.exitCode = 1
   await b.close()
 })().catch((e) => {
   console.error(e)

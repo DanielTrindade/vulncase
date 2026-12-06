@@ -21,6 +21,9 @@ RUN pnpm --filter @vulncase/backend build \
 
 # ---------- API ----------
 FROM node:24-alpine AS api
+# Aplica as correções de segurança do Alpine publicadas depois da imagem base e remove
+# npm e corepack: a API só executa node, e o npm embutido traz dependências vulneráveis.
+RUN apk upgrade --no-cache  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 ENV NODE_ENV=production
 # Caminho explícito: os scripts em dist/db/ não dependem da posição do código empacotado.
 ENV MIGRATIONS_DIRETORIO=/app/drizzle
@@ -34,7 +37,16 @@ USER node
 EXPOSE 3000
 CMD ["node", "dist/index.js"]
 
+# ---------- base do Caddy ----------
+FROM caddy:2-alpine AS caddy-base
+# Aplica as correções de segurança do Alpine publicadas depois da imagem base.
+RUN apk upgrade --no-cache
+
 # ---------- front-end estático ----------
-FROM caddy:2-alpine AS web
+FROM caddy-base AS web
 COPY --from=build /app/src/frontend/dist /srv
 COPY docker/Caddyfile.web /etc/caddy/Caddyfile
+
+# ---------- proxy reverso ----------
+FROM caddy-base AS proxy
+COPY Caddyfile /etc/caddy/Caddyfile

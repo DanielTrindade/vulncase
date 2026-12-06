@@ -38,10 +38,10 @@ flowchart LR
 | Requisições no front-end | Cliente `hc` do Hono + TanStack Query | Chamadas tipadas a partir das rotas; *cache* e invalidação das listagens. |
 | Formulários | React Hook Form + esquemas Zod compartilhados | Validação no cliente para usabilidade; a validação de segurança permanece no back-end. |
 | Componentes de interface | shadcn/ui (Radix UI) com Tailwind CSS v4 | Sistema de design comum, acessível por teclado e leitor de tela, customizado conforme o [documento 09](09-design-da-interface.md). Funciona sob a CSP sem `'unsafe-inline'`: as injeções de `<style>` do Sonner e do Radix Select são removidas no *build* e o CSS equivalente é servido no pacote. |
-| Painel | Componentes próprios | Faixa de severidade, etapas do ciclo e pendências, todos levando à lista filtrada. |
+| Painel | Componentes próprios | Fila de triagem por severidade e prazo, abertos por severidade, ciclo de correção e projetos, todos levando à lista filtrada. |
 | Relatório PDF | `pdfkit` com fonte DejaVu embutida | Documento desenhado por código, sem interpretar HTML (RF30). |
 | Testes | Vitest, Testcontainers (PostgreSQL) e Playwright | Testes de domínio sem banco, testes de integração com banco real e roteiros de aceite e de segurança pelo navegador. |
-| Qualidade | ESLint com `eslint-plugin-security`, Prettier, `pnpm audit` e `gitleaks` | Regras contra padrões inseguros (`eval`, `sql.raw`, `dangerouslySetInnerHTML`), formatação e verificação de dependências e segredos no CI. |
+| Qualidade | ESLint com `eslint-plugin-security`, Prettier, `pnpm audit`, `gitleaks`, Opengrep, Trivy, Syft, OWASP ZAP e Renovate | Padrões inseguros, formatação, dependências, segredos, imagens e varredura dinâmica verificados no CI (seção 7). |
 | Monorepositório | *Workspaces* do pnpm | Pacotes `backend`, `frontend` e `compartilhado`. |
 | Ambiente | Docker Compose e Caddy | Subida com um comando (RNF17) e HTTPS local. |
 
@@ -54,6 +54,11 @@ vulncase/
 ├── pnpm-workspace.yaml
 ├── docker-compose.yml, Dockerfile
 ├── Caddyfile                      proxy reverso (HTTPS local)
+├── .github/workflows/             CI e Renovate
+├── .opengrep/regras.yml           regras de análise estática do projeto
+├── .zap/regras.tsv                exceções do ZAP baseline
+├── .trivyignore                   exceções da varredura das imagens, com validade
+├── renovate.json                  atualização automática de dependências
 ├── docker/Caddyfile.web           arquivos estáticos do front-end
 ├── scripts/                       roteiro de aceite e verificação de segurança (Playwright)
 └── src/
@@ -245,3 +250,22 @@ Variáveis de ambiente lidas pela API e validadas com Zod na inicialização; a 
 | `DEMO_SENHA` | Senha dos usuários da carga de demonstração (apenas `development`). |
 | `PORT`, `LOG_LEVEL` | Porta da API (padrão 3000) e nível do *log* (padrão `info`). |
 | `NODE_ENV` | `development` habilita a carga de demonstração. Em qualquer ambiente, detalhes de erro aparecem apenas no *log*. |
+
+## 7. Integração contínua
+
+O CI (`.github/workflows/ci.yml`) roda a cada *push* na `main` e em todo *pull request* para ela, e todos os *jobs* são obrigatórios na proteção da `main`. Todas as ferramentas têm licença de código aberto aprovada pela OSI e são executadas pela imagem ou pelo binário oficial, fixados por versão; as GitHub Actions são fixadas por *hash* de *commit*.
+
+**Tabela 3 — Jobs do CI**
+
+| Job | Ferramenta (licença) | Reprova quando |
+|---|---|---|
+| Lint, tipos, testes e build | ESLint, Prettier, TypeScript, Vitest, Vite e tsup (MIT) | Qualquer erro de lint, formatação, tipos, teste ou *build*. |
+| Auditoria de dependências | `pnpm audit` (MIT) | Vulnerabilidade alta ou crítica nas dependências. |
+| Detecção de segredos | gitleaks (MIT) | Segredo em qualquer *commit* do histórico. |
+| Análise estática | Opengrep (LGPL-2.1), com as regras próprias de `.opengrep/regras.yml` | HTML injetado, `eval`/`new Function`, `sql.raw` com valor dinâmico, comando de sistema dinâmico, `Math.random()` no *back-end* ou link `target="_blank"` sem `rel`. |
+| Imagem `api`, `web` e `proxy` | Docker Buildx (Apache-2.0), Trivy (Apache-2.0) e Syft (Apache-2.0) | Falha no *build* ou vulnerabilidade alta ou crítica com correção disponível, salvo exceção com validade em `.trivyignore`. Cada imagem gera um SBOM SPDX como artefato. |
+| Aceite E2E e ZAP baseline | Docker Compose, Playwright (Apache-2.0) e OWASP ZAP (Apache-2.0) | Algum dos 8 passos do roteiro de aceite falha, há violação de CSP no navegador ou o ZAP emite alerta WARN fora de `.zap/regras.tsv`. Capturas e relatório do ZAP ficam como artefato. |
+
+O pacote público de regras do Opengrep (`opengrep-rules`) não é usado porque sua licença combina LGPL com *Commons Clause*, que não é aprovada pela OSI. CodeQL e Dependabot ficaram de fora pelo mesmo critério.
+
+O Renovate (AGPL-3.0) roda semanalmente pelo *workflow* `renovate.yml`, abrindo *pull requests* que passam pelo mesmo CI. Ele atualiza as dependências do pnpm, as imagens base, as GitHub Actions e as versões das ferramentas anotadas com `# renovate:` no CI. Precisa do segredo `RENOVATE_TOKEN`, um *fine-grained token* restrito a este repositório.

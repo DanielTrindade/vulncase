@@ -12,10 +12,14 @@ localhost {
 		max_size 6MB
 	}
 
-	# Não anuncia o servidor; HSTS também nas respostas do front-end.
+	# Não anuncia o servidor; HSTS, isolamento entre origens e recursos do navegador
+	# desligados em todas as respostas, do front-end e da API.
 	header {
 		-Server
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Cross-Origin-Embedder-Policy "require-corp"
+		Cross-Origin-Resource-Policy "same-origin"
+		Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
 	}
 
 	handle /api/* {

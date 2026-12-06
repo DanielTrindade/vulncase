@@ -84,6 +84,10 @@ pnpm verificacao            # testes de segurança da seção 5 do documento 05
 pnpm verificacao:registrar  # registra os resultados como achados do projeto VulnCase
 ```
 
+### Integração contínua
+
+Todo *pull request* para a `main` passa pelo CI antes do *merge*: lint, tipos, testes e *build*; `pnpm audit`; gitleaks; análise estática com Opengrep; *build* das imagens `api`, `web` e `proxy` com varredura do Trivy e SBOM do Syft; e o roteiro de aceite com o ZAP *baseline* contra o Docker Compose em execução. Todas as ferramentas são de código aberto. Detalhes na [seção 7 do documento 04](docs/04-arquitetura.md#7-integração-contínua).
+
 ## Pilha
 
 - Back-end: Hono sobre Node.js 24 LTS, TypeScript, Drizzle ORM, PostgreSQL 17, Argon2id, pino, pdfkit

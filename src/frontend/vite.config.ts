@@ -61,5 +61,8 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    // Nada embutido como data: URI: a CSP só aceita fontes de 'self', e recortes pequenos
+    // de fonte (abaixo do limite padrão de 4 KB) seriam embutidos e bloqueados.
+    assetsInlineLimit: 0,
   },
 })

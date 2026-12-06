@@ -28,7 +28,7 @@ Resultados completos em [`verificacao/resultados.json`](verificacao/resultados.j
 
 ## 2. OWASP ZAP em modo passivo
 
-A Tabela 2 compara as duas execuções do OWASP *Zed Attack Proxy* (ZAP) em modo passivo (*baseline*). Comando: `docker run --network host -v $PWD/zap:/zap/wrk zaproxy/zap-stable zap-baseline.py -t https://localhost -r zap.html -J zap.json -I -m 3`.
+A Tabela 2 compara as execuções do OWASP *Zed Attack Proxy* (ZAP) em modo passivo (*baseline*). As duas primeiras foram manuais (`docker run --network host -v $PWD/zap:/zap/wrk zaproxy/zap-stable zap-baseline.py -t https://localhost -r zap.html -J zap.json -I -m 3`). Desde a issue #42, o ZAP roda no CI a cada *pull request*, sem a opção `-I`: qualquer alerta de nível WARN fora da lista de exceções versionada em [`.zap/regras.tsv`](../.zap/regras.tsv) reprova o CI.
 
 **Tabela 2 — Execuções do OWASP ZAP**
 
@@ -36,8 +36,12 @@ A Tabela 2 compara as duas execuções do OWASP *Zed Attack Proxy* (ZAP) em modo
 |---|:-:|:-:|:-:|
 | Primeira | 0 | 4 — Cache-control (10015), HSTS ausente (10035), CSP `style-src 'unsafe-inline'` (10055), Modern Web Application (10109) | 58 |
 | Após as correções | 0 | 1 — Modern Web Application (10109), informativo | 61 |
+| ZAP 2.17.1, antes do ajuste (issue #42) | 0 | 3 novos — Permissions-Policy ausente (10063), Cross-Origin-Embedder-Policy ausente (90004), Non-Storable Content (10049) | 64 |
+| ZAP 2.17.1, após o ajuste | 0 | 0; 2 exceções registradas (10109 e 10049) | 66 |
 
 Relatório final: [`verificacao/zap-baseline.html`](verificacao/zap-baseline.html) ([JSON](verificacao/zap-baseline.json)).
+
+A versão 2.17.1 do ZAP trouxe regras novas. Os cabeçalhos `Permissions-Policy`, `Cross-Origin-Embedder-Policy: require-corp` e `Cross-Origin-Resource-Policy: same-origin` foram adicionados ao Caddy, em todas as respostas. O alerta 10049 (conteúdo não armazenável) é intencional: as respostas dinâmicas e a SPA usam `no-store` para não deixar dados de achados em *cache*.
 
 A primeira tentativa falhou no *handshake* TLS: o cliente Java do ZAP não envia SNI para `localhost`. A correção (`default_sni` no Caddy) está registrada como `VULN-0012`.
 
