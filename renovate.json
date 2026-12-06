@@ -10,16 +10,23 @@
   "schedule": ["before 7am on monday"],
   "labels": ["infra"],
   "prConcurrentLimit": 5,
+  "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "enabled": true,
     "schedule": ["at any time"],
-    "labels": ["infra", "seguranca"]
+    "labels": ["infra", "seguranca"],
+    "description": "Correções de vulnerabilidade detectadas pela base aberta OSV.dev (osvVulnerabilityAlerts), fora do agendamento."
   },
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 7am on the first day of the month"]
   },
   "packageRules": [
+    {
+      "description": "Versões maiores só viram PR depois de aprovadas no Dependency Dashboard: cada uma é uma migração própria.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
     {
       "description": "Atualizações menores e de correção das dependências do pnpm num único PR.",
       "matchManagers": ["npm"],
@@ -37,6 +44,18 @@
       "prBodyNotes": [
         "Atualize `OPENGREP_SHA256` em `.github/workflows/ci.yml` com o `sha256sum` do binário `opengrep_linux_x86` desta versão."
       ]
+    },
+    {
+      "description": "Versão maior do PostgreSQL exige migração dos dados (pg_upgrade ou dump e restauração); só versões menores e de correção.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "O override existe para fixar a correção de segurança na série 7, que o ESLint espera.",
+      "matchDepNames": ["cross-spawn@<7.1.1"],
+      "allowedVersions": "<8"
     }
   ],
   "customManagers": [
