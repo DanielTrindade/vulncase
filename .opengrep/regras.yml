@@ -1,0 +1,79 @@
+# Regras de análise estática (SAST) executadas pelo Opengrep no CI. São próprias do
+# projeto: o pacote público opengrep-rules usa LGPL com Commons Clause, que não é uma
+# licença aprovada pela OSI. Cada regra cobre um risco do modelo de ameaças (doc. 05).
+rules:
+  - id: html-perigoso-react
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      dangerouslySetInnerHTML interpreta texto como HTML. Conteúdo cadastrado deve ser
+      exibido sempre como texto (RNF09).
+    pattern: <$EL dangerouslySetInnerHTML={...} />
+
+  - id: html-perigoso-dom
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Atribuir HTML diretamente ao DOM permite XSS. Use textContent ou componentes React.
+    pattern-either:
+      - pattern: $X.innerHTML = $V
+      - pattern: $X.outerHTML = $V
+      - pattern: $X.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+
+  - id: execucao-dinamica-de-codigo
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      eval e new Function executam texto como código e violam a CSP (script-src 'self',
+      sem 'unsafe-eval').
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: setTimeout("...", ...)
+      - pattern: setInterval("...", ...)
+
+  - id: sql-bruto-com-valor-dinamico
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      sql.raw() concatena o valor na consulta sem parâmetro. Use o template sql`...` do
+      Drizzle, que parametriza os valores (SQL injection, A03).
+    patterns:
+      - pattern: sql.raw($V)
+      - pattern-not: sql.raw("...")
+
+  - id: comando-de-sistema-com-valor-dinamico
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Comando de sistema montado com valor dinâmico permite injeção de comando. Use
+      execFile/spawn com argumentos em lista e sem shell.
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec($CMD, ...)
+          - pattern: child_process.execSync($CMD, ...)
+          - pattern: exec($CMD, ...)
+          - pattern: execSync($CMD, ...)
+      - pattern-not: $F("...", ...)
+
+  - id: aleatoriedade-fraca-no-backend
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Math.random() não é criptograficamente seguro. Para tokens, identificadores de
+      sessão ou segredos, use crypto.randomBytes ou crypto.randomUUID.
+    pattern: Math.random()
+    paths:
+      include:
+        - /src/backend/src/
+
+  - id: link-externo-sem-noopener
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Link com target="_blank" sem rel="noopener" dá à página aberta acesso a
+      window.opener (tabnabbing).
+    patterns:
+      - pattern: <a target="_blank" ... />
+      - pattern-not: <a target="_blank" rel="..." ... />

@@ -1,0 +1,4 @@
+# Exceções do ZAP baseline (regra	AÇÃO	nome). Ações: IGNORE, INFO, WARN, FAIL.
+# Qualquer alerta fora desta lista que chegue a WARN reprova o CI.
+10109	IGNORE	(Modern Web Application: alerta informativo, a SPA usa JavaScript por definição; VULN-0006 no doc. 08)
+10049	IGNORE	(Non-Storable Content: intencional, respostas dinâmicas e a SPA usam no-store para não guardar dados de achados em cache)

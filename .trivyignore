@@ -1,0 +1,7 @@
+# Exceções da varredura das imagens (Trivy). Cada uma tem justificativa e data de
+# validade; vencida a data, o CI volta a reprovar a vulnerabilidade.
+
+# golang.org/x/net/html no binário do Caddy 2.11.9 (corrigido na x/net 0.62.0, ainda
+# sem versão do Caddy que a inclua). O parser de HTML só é usado pelos módulos
+# templates e markdown, que os Caddyfiles do projeto não habilitam.
+CVE-2026-78661 exp:2027-03-31
