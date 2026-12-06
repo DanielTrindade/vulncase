@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/verificacao/zap-baseline.html"
+        ],
+        "createdAt": "2026-12-06T19:54:42.954Z",
+        "reason": "agent: relatório HTML gerado pelo OWASP ZAP (docs/verificacao), artefato de terceiros, não é interface do VulnCase"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/verificacao/zap-baseline.html"
+        ],
+        "createdAt": "2026-12-06T19:54:43.131Z",
+        "reason": "agent: relatório HTML gerado pelo OWASP ZAP (docs/verificacao), artefato de terceiros, não é interface do VulnCase"
+      }
+    ]
+  }
+}
