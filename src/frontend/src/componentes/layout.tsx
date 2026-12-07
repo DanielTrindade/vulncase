@@ -27,7 +27,7 @@ function urlMeus(eu: string) {
 }
 
 const MENU: ItemMenu[] = [
-  { para: '/', rotulo: 'Painel', ativo: (c) => c === '/' },
+  { para: '/painel', rotulo: 'Painel', ativo: (c) => c === '/painel' },
   {
     para: 'meus',
     rotulo: 'Meus achados',
@@ -115,7 +115,7 @@ export function Layout() {
       <header className="sticky top-0 z-30 bg-cabecalho text-cabecalho-foreground">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-6 px-4 md:h-14 md:flex-nowrap md:px-8">
           <Link
-            to="/"
+            to="/painel"
             className="flex h-14 shrink-0 items-center rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-white/40"
           >
             <Marca />

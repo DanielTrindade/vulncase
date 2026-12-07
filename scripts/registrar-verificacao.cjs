@@ -183,7 +183,7 @@ async function entrar(p, email, senha) {
   await p.fill('input[type=email]', email)
   await p.fill('input[type=password]', senha)
   await p.click('button[type=submit]')
-  await p.waitForURL(BASE + '/')
+  await p.waitForURL(BASE + '/painel')
 }
 async function api(p, metodo, caminho, corpo) {
   const r = await p.request.fetch(BASE + caminho, {

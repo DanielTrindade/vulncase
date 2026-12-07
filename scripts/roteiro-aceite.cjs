@@ -35,7 +35,7 @@ async function entrar(p, email, senha) {
   await p.fill('input[type=email]', email)
   await p.fill('input[type=password]', senha)
   await p.click('button[type=submit]')
-  await p.waitForURL(BASE + '/')
+  await p.waitForURL(BASE + '/painel')
 }
 async function cadastrarUsuario(p, nome, email, papel) {
   await p.getByRole('button', { name: 'Novo usuário' }).click()

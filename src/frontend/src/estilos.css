@@ -1,8 +1,15 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* Tema escuro segue a preferência do sistema (sem alternância manual). */
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* Tema escuro: segue a preferência do sistema; .tema-escuro o força (landing e entrada). */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    @slot;
+  }
+  &:where(.tema-escuro, .tema-escuro *) {
+    @slot;
+  }
+}
 
 /*
  * Tokens do design (src/frontend/DESIGN.md). Os nomes seguem o shadcn/ui para que os
@@ -90,6 +97,48 @@
     --sev-informativa-texto: #0d1b24;
     color-scheme: dark;
   }
+}
+
+/* Landing e entrada: sempre no tema escuro, qualquer que seja o tema do sistema. */
+.tema-escuro {
+  --background: #131615;
+  --foreground: #e6e8e3;
+  --card: #1b1f1e;
+  --card-foreground: #e6e8e3;
+  --popover: #212625;
+  --popover-foreground: #e6e8e3;
+  --primary: #7cc0b2;
+  --primary-foreground: #0f2421;
+  --secondary: #262b2a;
+  --secondary-foreground: #e6e8e3;
+  --muted: #202524;
+  --muted-foreground: #a3aaa6;
+  --accent: #23302d;
+  --accent-foreground: #cfe7e1;
+  --destructive: #f2867c;
+  --border: #2d3331;
+  --input: #3a413f;
+  --ring: #7cc0b2;
+
+  --cabecalho: #1d3b37;
+  --cabecalho-foreground: #f1f5f3;
+  --cabecalho-suave: #a9c7c0;
+
+  --sev-critica: #e04a5b;
+  --sev-critica-texto: #ffffff;
+  --sev-alta: #f2864f;
+  --sev-alta-texto: #1c1f22;
+  --sev-media: #f2c94c;
+  --sev-media-texto: #1c1f22;
+  --sev-baixa: #4fae6c;
+  --sev-baixa-texto: #0f1f14;
+  --sev-informativa: #5aa2d0;
+  --sev-informativa-texto: #0d1b24;
+  color-scheme: dark;
+}
+body:has(.tema-escuro) {
+  background: #131615;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -355,4 +404,74 @@ body[data-scroll-locked] {
 }
 [data-radix-select-viewport]::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * Landing: o único momento orquestrado. A etiqueta entra balançando no cordão (pivô no
+ * furo) e assenta; depois o carimbo da etapa é batido.
+ */
+.etiqueta {
+  transform: rotate(-2.2deg);
+  transform-origin: 35px 37px;
+  animation: etiqueta-balanca 1100ms var(--ease-out) both;
+}
+.carimbo {
+  rotate: -8deg;
+  animation: carimbo-bate 260ms cubic-bezier(0.3, 1.4, 0.5, 1) 950ms both;
+}
+@keyframes etiqueta-balanca {
+  0% {
+    transform: rotate(-11deg) translateY(-14px);
+    opacity: 0;
+  }
+  35% {
+    transform: rotate(2.5deg);
+    opacity: 1;
+  }
+  62% {
+    transform: rotate(-4deg);
+  }
+  82% {
+    transform: rotate(-1.5deg);
+  }
+  100% {
+    transform: rotate(-2.2deg);
+  }
+}
+@keyframes carimbo-bate {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (max-width: 639px) {
+  .etiqueta {
+    transform: rotate(-1deg);
+  }
+  @keyframes etiqueta-balanca {
+    0% {
+      transform: rotate(-6deg) translateY(-14px);
+      opacity: 0;
+    }
+    40% {
+      transform: rotate(1.5deg);
+      opacity: 1;
+    }
+    70% {
+      transform: rotate(-1.8deg);
+    }
+    100% {
+      transform: rotate(-1deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .etiqueta,
+  .carimbo {
+    animation: none;
+  }
 }
