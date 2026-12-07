@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray, isNull, sql, type SQL } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gte, inArray, isNull, sql, type SQL } from 'drizzle-orm'
 import {
   SEVERIDADES,
   STATUS_ACHADO,
@@ -10,6 +10,7 @@ import type { BancoDados } from '../db/cliente.js'
 import { achados, projetos, usuarios } from '../db/schema.js'
 import { estaVencido } from '../dominio/achado.js'
 import { RecursoNaoEncontradoError } from '../dominio/erros.js'
+import { resumirIndicadores } from '../dominio/resumo.js'
 import { hojeUtc } from './achados.js'
 import { condicaoVencido, pesoSeveridade } from './listagem-achados.js'
 
@@ -54,10 +55,25 @@ async function calcularIndicadores(db: BancoDados, escopo: SQL) {
       .where(and(escopo, condicao))
     return r?.total ?? 0
   }
-  const [semResponsavel, vencidos] = await Promise.all([
+  const trintaDiasAtras = new Date(Date.now() - 30 * 86_400_000)
+  const [semResponsavel, vencidos, corrigidosUltimos30Dias] = await Promise.all([
     contar(and(naoEncerrado, isNull(achados.responsavelId))!),
     contar(condicaoVencido(hoje)),
+    contar(and(eq(achados.status, 'Corrigido'), gte(achados.encerradoEm, trintaDiasAtras))!),
   ])
+
+  const [maisAtrasado] = await db
+    .select({
+      codigo: achados.codigo,
+      dataLimite: achados.dataLimite,
+      responsavel: usuarios.nome,
+    })
+    .from(achados)
+    .innerJoin(projetos, eq(projetos.id, achados.projetoId))
+    .leftJoin(usuarios, eq(usuarios.id, achados.responsavelId))
+    .where(and(escopo, condicaoVencido(hoje)))
+    .orderBy(asc(achados.dataLimite), desc(pesoSeveridade), asc(achados.codigo))
+    .limit(1)
 
   const maisGraves = await db
     .select({
@@ -84,15 +100,37 @@ async function calcularIndicadores(db: BancoDados, escopo: SQL) {
     )
     .limit(10)
 
+  const totalAbertos = STATUS_NAO_ENCERRADOS.reduce((s, st) => s + porStatus[st], 0)
+  const resumo = resumirIndicadores({
+    totalAbertos,
+    abertosCriticos: abertosPorSeveridade.Critica,
+    abertosAltos: abertosPorSeveridade.Alta,
+    aguardandoVerificacao: porStatus.AguardandoVerificacao,
+    semResponsavel,
+    vencidos,
+    maisAtrasado: maisAtrasado?.dataLimite
+      ? {
+          codigo: maisAtrasado.codigo,
+          diasAtraso: Math.round(
+            (Date.parse(`${hoje}T00:00:00Z`) - Date.parse(`${maisAtrasado.dataLimite}T00:00:00Z`)) /
+              86_400_000,
+          ),
+          responsavel: maisAtrasado.responsavel,
+        }
+      : null,
+    corrigidosUltimos30Dias,
+  })
+
   return {
     total,
-    totalAbertos: STATUS_NAO_ENCERRADOS.reduce((s, st) => s + porStatus[st], 0),
+    totalAbertos,
     porSeveridade,
     abertosPorSeveridade,
     porStatus,
     semResponsavel,
     vencidos,
     maisGraves: maisGraves.map((a) => ({ ...a, vencido: estaVencido(a, hoje) })),
+    resumo,
   }
 }
 

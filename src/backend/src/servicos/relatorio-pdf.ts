@@ -198,7 +198,15 @@ export async function gerarRelatorioPdf(db: BancoDados, projetoId: string, usuar
       },
     )
 
-  // 2. Indicadores
+  // 2. Resumo em texto, o mesmo do painel (issue #51)
+  titulo(doc, 'Resumo')
+  doc
+    .font('normal')
+    .fontSize(10.5)
+    .fillColor(COR_TEXTO)
+    .text(painel.resumo.join(' '), { width: largura(doc), lineGap: 2 })
+
+  // 3. Indicadores
   titulo(doc, 'Indicadores')
   tabela(
     doc,
@@ -241,7 +249,7 @@ export async function gerarRelatorioPdf(db: BancoDados, projetoId: string, usuar
     STATUS_ACHADO.map((s) => [ROTULOS_STATUS[s], String(painel.porStatus[s])]),
   )
 
-  // 3. Lista de achados
+  // 4. Lista de achados
   titulo(doc, 'Achados')
   if (linhas.length === 0) {
     doc.font('normal').fontSize(10).fillColor(COR_SUAVE).text('Nenhum achado registrado.')
@@ -267,7 +275,7 @@ export async function gerarRelatorioPdf(db: BancoDados, projetoId: string, usuar
     )
   }
 
-  // 4. Detalhes dos abertos, do mais grave ao menos grave
+  // 5. Detalhes dos abertos, do mais grave ao menos grave
   const peso: Record<string, number> = { Critica: 5, Alta: 4, Media: 3, Baixa: 2, Informativa: 1 }
   const abertos = linhas
     .filter(({ a }) => !estaEncerrado(a.status))
