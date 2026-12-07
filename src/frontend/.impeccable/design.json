@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T18:41:15.797Z",
+  "generatedAt": "2026-12-07T00:10:00.365Z",
   "title": "Design System: VulnCase",
   "extensions": {
     "colorMeta": {
@@ -280,6 +280,42 @@
         "role": "secondary",
         "displayName": "Texto da pulseira informativa",
         "dark": "#0d1b24"
+      },
+      "etiqueta-papel": {
+        "role": "neutral",
+        "displayName": "Papel cru",
+        "canonical": "oklch(95.2% 0.011 95)",
+        "dark": "#f1efe6",
+        "tonalRamp": [
+          "oklch(15% 0.004 95)",
+          "oklch(25% 0.006 95)",
+          "oklch(35% 0.009 95)",
+          "oklch(45% 0.011 95)",
+          "oklch(55% 0.011 95)",
+          "oklch(65% 0.011 95)",
+          "oklch(80% 0.011 95)",
+          "oklch(95% 0.004 95)"
+        ]
+      },
+      "etiqueta-fio": {
+        "role": "neutral",
+        "displayName": "Fio tracejado",
+        "dark": "#b9b4a3"
+      },
+      "etiqueta-rotulo": {
+        "role": "neutral",
+        "displayName": "Grafite da etiqueta",
+        "dark": "#62655f"
+      },
+      "etiqueta-cordao": {
+        "role": "neutral",
+        "displayName": "Cordão",
+        "dark": "#8a8e8a"
+      },
+      "etiqueta-ilhos": {
+        "role": "neutral",
+        "displayName": "Ilhós",
+        "dark": "#c9c5b6"
       }
     },
     "typographyMeta": {
@@ -310,6 +346,34 @@
       "code": {
         "displayName": "Code",
         "purpose": "JetBrains Mono só em códigos de achado, localizações, CWE e passos de reprodução."
+      },
+      "landing-display": {
+        "displayName": "Landing display",
+        "purpose": "Único h1 da superfície pública: 34px, 56px (>=640px), 68px (>=1024px), até 20ch."
+      },
+      "landing-headline": {
+        "displayName": "Landing headline",
+        "purpose": "Títulos de seção da landing: 32px, 44px (>=640px)."
+      },
+      "landing-title": {
+        "displayName": "Landing title",
+        "purpose": "h3 de etapas do ciclo (22px) e de capturas (24px); Entrar do formulário em 26px."
+      },
+      "landing-lead": {
+        "displayName": "Landing lead",
+        "purpose": "Apoio sob h1 (17px, 19px >=640px) e h2, até 60ch, grafite suave."
+      },
+      "etiqueta-codigo": {
+        "displayName": "Código da etiqueta",
+        "purpose": "Código do achado na etiqueta: mono 600, 26px, 30px (>=640px)."
+      },
+      "etiqueta-titulo": {
+        "displayName": "Título da etiqueta",
+        "purpose": "Título do achado na etiqueta: 800, 17px, 21px (>=640px)."
+      },
+      "carimbo": {
+        "displayName": "Carimbo",
+        "purpose": "Carimbo da etapa na etiqueta, caixa alta: exceção sancionada da Only Caps Rule."
       }
     },
     "shadows": [
@@ -322,6 +386,21 @@
         "name": "dialogo",
         "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
         "purpose": "Diálogos e submenus (shadow-lg), sobre véu rgb(0 0 0 / 0.5)."
+      },
+      {
+        "name": "etiqueta",
+        "value": "0 22px 48px -12px rgba(0,0,0,0.6)",
+        "purpose": "Etiqueta de evidência sobre o fundo tinta (exceção da landing)."
+      },
+      {
+        "name": "captura",
+        "value": "0 30px 60px -20px rgba(0,0,0,0.7)",
+        "purpose": "Molduras das capturas reais do app na landing."
+      },
+      {
+        "name": "ilhos",
+        "value": "inset 0 0 0 3px #c9c5b6",
+        "purpose": "Anel do furo da etiqueta (não é elevação)."
       }
     ],
     "motion": [
@@ -369,6 +448,16 @@
         "name": "reduced-motion",
         "value": "só opacidade e cor",
         "purpose": "prefers-reduced-motion: reduce remove escala e deslocamento."
+      },
+      {
+        "name": "etiqueta-balanca",
+        "value": "1100ms var(--ease-out) both; transform-origin 35px 37px; 0% rotate(-11deg) translateY(-14px) opacity 0, 35% rotate(2.5deg) opacity 1, 62% rotate(-4deg), 82% rotate(-1.5deg), 100% rotate(-2.2deg); abaixo de 640px: repouso rotate(-1deg), 0% rotate(-6deg) translateY(-14px) opacity 0, 40% rotate(1.5deg) opacity 1, 70% rotate(-1.8deg), 100% rotate(-1deg)",
+        "purpose": "Entrada da etiqueta balançando no cordão, pivô no furo. Removida com prefers-reduced-motion."
+      },
+      {
+        "name": "carimbo-bate",
+        "value": "260ms cubic-bezier(0.3, 1.4, 0.5, 1) 950ms both; scale 1.5 -> 1, opacity 0 -> 1; rotate -8deg",
+        "purpose": "Carimbo batido depois que a etiqueta assenta. Removido com prefers-reduced-motion."
       }
     ],
     "breakpoints": [
@@ -387,6 +476,10 @@
       {
         "name": "container",
         "value": "1320px"
+      },
+      {
+        "name": "landing-container",
+        "value": "1280px"
       }
     ]
   },
@@ -470,18 +563,35 @@
       "description": "Bloco lateral do painel: sem cartão, aberto por um fio de 1px.",
       "html": "<section class=\"ds-secao\"><h2>Ciclo de correção</h2><a href=\"#\"><span>Aberto</span><b>5</b></a><a href=\"#\"><span>Em correção</span><b>2</b></a></section>",
       "css": ".ds-secao { border-top: 1px solid var(--input, #cbc8bd); padding-top: 1rem; background: var(--background, #fafaf7); color: var(--foreground, #1c1f22); font: 400 15px/1.5 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; font-feature-settings: 'tnum' 1; } .ds-secao h2 { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 700; } .ds-secao a { display: flex; justify-content: space-between; margin: 0 -0.5rem; padding: 0.5rem; border-radius: calc(0.5rem - 2px); color: inherit; text-decoration: none; outline: none; transition: background-color 150ms ease; } .ds-secao a:hover { background: var(--muted, #f0efe9); } .ds-secao a:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring, #2f5d57) 50%, transparent); } .ds-secao b { font-weight: 700; }"
+    },
+    {
+      "name": "Etiqueta de evidência",
+      "kind": "custom",
+      "refersTo": "etiqueta",
+      "description": "Assinatura pública: um achado fictício como etiqueta de papel cru pendurada, com ficha, cadeia de custódia e carimbo da etapa. Abaixo de 640px fica compacta: código, título, pulseira e carimbo.",
+      "html": "<div class=\"ds-etq-fundo\"><span class=\"ds-etq-cordao\"></span><div class=\"ds-etq\"><span class=\"ds-etq-furo\"></span><div class=\"ds-etq-cab\"><div><p class=\"ds-etq-cod\">WEB-0001</p><p class=\"ds-etq-tit\">SQL Injection no formulário de login</p></div><span class=\"ds-etq-pulseira\">Crítica</span></div><dl class=\"ds-etq-ficha\"><dt>Localização</dt><dd><code>POST /rest/user/login</code></dd><dt>Classificação</dt><dd>A03:2021 Injection · <code>CWE-89</code> · CVSS 9.8</dd><dt>Prazo</dt><dd>7 dias, pela severidade crítica</dd></dl><ol class=\"ds-etq-cadeia\"><li><code>03/11 09:12</code><span><b>Bruno Analista</b> registrou o achado</span></li><li><code>05/11 16:05</code><span><b>Carla Desenvolvedora</b> alterou para Aguardando verificação</span></li></ol><span class=\"ds-carimbo\">Aguardando verificação</span></div></div>",
+      "css": ".ds-etq-fundo { position: relative; padding: 40px 24px 24px; background: #131615; font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; } .ds-etq-cordao { position: absolute; top: 0; left: 58px; z-index: 1; width: 2px; height: 77px; border-radius: 9999px; background: #8a8e8a; } .ds-etq { position: relative; max-width: 640px; padding: 1.75rem 2rem 1.75rem 78px; border-radius: 10px; background: #f1efe6; color: #1c1f22; box-shadow: 0 22px 48px -12px rgba(0,0,0,0.6); transform: rotate(-2.2deg); transform-origin: 35px 37px; animation: ds-etq-balanca 1100ms cubic-bezier(0.23, 1, 0.32, 1) both; } .ds-etq-furo { position: absolute; top: 26px; left: 24px; width: 22px; height: 22px; border-radius: 9999px; background: #131615; box-shadow: inset 0 0 0 3px #c9c5b6; } .ds-etq-cab { display: flex; justify-content: space-between; gap: 1rem; } .ds-etq-cod { margin: 0; font: 600 30px/1 'JetBrains Mono Variable', ui-monospace, monospace; letter-spacing: -0.025em; } .ds-etq-tit { margin: 10px 0 0; font-size: 21px; font-weight: 800; line-height: 1.375; } .ds-etq-pulseira { display: inline-flex; align-items: center; justify-content: center; height: 28px; min-width: 96px; padding: 0 0.75rem; border-radius: 9999px; background: #e04a5b; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; } .ds-etq-ficha { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 6px 1rem; margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px dashed #b9b4a3; font-size: 14px; } .ds-etq-ficha dt { color: #62655f; } .ds-etq-ficha dd { margin: 0; } .ds-etq code { font: 400 13px 'JetBrains Mono Variable', ui-monospace, monospace; } .ds-etq-cadeia { display: grid; gap: 6px; margin: 1rem 0 0; padding: 1rem 150px 0 0; list-style: none; border-top: 1px dashed #b9b4a3; font-size: 13.5px; } .ds-etq-cadeia li { display: grid; grid-template-columns: 86px minmax(0,1fr); gap: 0.75rem; } .ds-etq-cadeia code { color: #62655f; font-size: 12.5px; } .ds-carimbo { position: absolute; right: 28px; bottom: 36px; width: 132px; padding: 0.375rem 0.75rem; border: 3px solid #2f5d57; border-radius: calc(0.5rem - 2px); color: #2f5d57; font-size: 12px; font-weight: 800; line-height: 1.25; letter-spacing: 0.06em; text-align: center; text-transform: uppercase; rotate: -8deg; animation: ds-carimbo-bate 260ms cubic-bezier(0.3, 1.4, 0.5, 1) 950ms both; } @keyframes ds-etq-balanca { 0% { transform: rotate(-11deg) translateY(-14px); opacity: 0; } 35% { transform: rotate(2.5deg); opacity: 1; } 62% { transform: rotate(-4deg); } 82% { transform: rotate(-1.5deg); } 100% { transform: rotate(-2.2deg); } } @keyframes ds-carimbo-bate { from { opacity: 0; scale: 1.5; } to { opacity: 1; scale: 1; } } @media (max-width: 639px) { .ds-etq { transform: rotate(-1deg); } .ds-etq-tit { font-size: 17px; } .ds-etq-ficha, .ds-etq-cadeia { display: none; } .ds-carimbo { position: static; display: inline-block; margin-top: 1rem; width: auto; } } @media (prefers-reduced-motion: reduce) { .ds-etq, .ds-carimbo { animation: none; } }"
+    },
+    {
+      "name": "Formulário de entrada",
+      "kind": "input",
+      "refersTo": "formulario-entrada",
+      "description": "Entrada na primeira tela pública: cartão escuro plano, campos de 2.75rem, botão primário de 3rem.",
+      "html": "<section class=\"ds-entrar\"><h2>Entrar</h2><p>Use o e-mail e a senha cadastrados pelo administrador.</p><label>E-mail<input type=\"email\" /></label><label>Senha<input type=\"password\" /></label><button>Entrar</button></section>",
+      "css": ".ds-entrar { max-width: 400px; padding: 2rem; border: 1px solid #2d3331; border-radius: calc(0.5rem + 4px); background: #1b1f1e; color: #e6e8e3; font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; } .ds-entrar h2 { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.25; } .ds-entrar p { margin: 6px 0 1.5rem; color: #a3aaa6; font-size: 15px; } .ds-entrar label { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; font-size: 0.875rem; font-weight: 600; } .ds-entrar input { height: 2.75rem; padding: 0 0.75rem; border: 1px solid #3a413f; border-radius: calc(0.5rem - 2px); background: #131615; color: #e6e8e3; caret-color: #7cc0b2; outline: none; transition: box-shadow 150ms ease; } .ds-entrar input:focus-visible { border-color: #7cc0b2; box-shadow: 0 0 0 3px color-mix(in oklab, #7cc0b2 50%, transparent); } .ds-entrar button { width: 100%; height: 3rem; border: 0; border-radius: calc(0.5rem - 2px); background: #7cc0b2; color: #0f2421; font: 700 15px 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; } .ds-entrar button:hover { background: color-mix(in oklab, #7cc0b2 90%, transparent); } .ds-entrar button:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, #7cc0b2 50%, transparent); } .ds-entrar button:active { transform: scale(0.97); }"
     }
   ],
   "narrative": {
     "northStar": "O Prontuário de Triagem",
-    "overview": "O VulnCase se organiza como a fila de um pronto-atendimento que usa o Protocolo de Manchester: a cor da severidade é lida primeiro, o tempo até o prazo depois, e todo o resto fica calmo. A superfície é papel morno com tinta quase preta; o único tom institucional é o verde-prontuário, que veste o cabeçalho, a seleção e a ação primária. A cor forte pertence às pulseiras de severidade, e só a elas.\n\nA densidade é de ferramenta de trabalho diário: linhas de fila com 12 px de respiro vertical, colunas fixas para severidade, etapa e prazo, números tabulares em toda a interface. A estrutura vem de fios de 1 px e da diferença entre o fundo papel e as superfícies brancas, nunca de sombras. A tela recusa a grade de cartões de métricas e o \"cartão branco com borda em tudo\" do SaaS padrão: no painel, só a fila é uma folha branca; contagem por severidade, ciclo de correção e projetos (como leitos) são seções diretamente sobre o papel, separadas por um fio. Cada número leva a uma lista filtrada.\n\nO detalhe de um achado se lê como uma folha de evolução clínica: pulseira grande no topo, faixa das etapas do ciclo com a próxima ação do papel ao lado, e a evolução datada em coluna à esquerda. A entrada divide a tela entre uma coluna verde, que apresenta o produto e mostra as cinco pulseiras como chave de severidade, e o formulário direto sobre o papel.",
+    "overview": "",
     "keyCharacteristics": [
-      "Pulseira de triagem como assinatura: faixa sólida, caixa alta, cor de Manchester.",
-      "Papel morno, tinta e um único verde institucional; a cor intensa é reservada à severidade.",
-      "Status do ciclo expresso por tinta e forma (pontos de progresso, ícones), nunca por cor.",
-      "Estrutura por fios de 1 px e por fundo; a fila é a única superfície elevada do painel; sombra só em camadas flutuantes.",
-      "Atkinson Hyperlegible Next em tudo; JetBrains Mono só em códigos, localizações e CWE.",
-      "Tema escuro automático por `prefers-color-scheme`, com os mesmos papéis de cor."
+      "Pulseira de triagem como assinatura: faixa sólida, caixa alta, cor de Manchester.\r",
+      "Papel morno, tinta e um único verde institucional; a cor intensa é reservada à severidade.\r",
+      "Status do ciclo expresso por tinta e forma (pontos de progresso, ícones), nunca por cor.\r",
+      "Estrutura por fios de 1 px e por fundo; a fila é a única superfície elevada do painel; sombra só em camadas flutuantes e nos objetos da landing.\r",
+      "Atkinson Hyperlegible Next em tudo; JetBrains Mono só em códigos, localizações e CWE.\r",
+      "Tema escuro automático por `prefers-color-scheme`, com os mesmos papéis de cor; a superfície pública é sempre escura (`.tema-escuro`).\r",
+      "Etiqueta de evidência como assinatura pública: papel cru, furo, cordão, fios tracejados, cadeia de custódia e carimbo."
     ],
     "rules": [
       {
@@ -500,13 +610,23 @@
         "section": "colors"
       },
       {
+        "name": "The Forced Dark Rule",
+        "body": "A superfície pública (landing e entrada) é sempre escura via `.tema-escuro`; o papel cru da etiqueta é a única superfície clara dela, e nenhuma faixa ou coluna clara ou verde-clara ocupa área grande.",
+        "section": "colors"
+      },
+      {
         "name": "The Mono Is Literal Rule",
         "body": "JetBrains Mono só aparece em texto que o usuário copiaria literalmente: código do achado, localização, CWE, passos de reprodução. Nunca em rótulos ou títulos.",
         "section": "typography"
       },
       {
         "name": "The Only Caps Rule",
-        "body": "Caixa alta com espaçamento é da pulseira. Nenhum outro rótulo, título ou cabeçalho de coluna usa caixa alta; códigos literais em mono (prefixo de projeto, `WEB-0001`) são caixa alta por serem o próprio dado, não por estilo.",
+        "body": "Caixa alta com espaçamento é da pulseira. Nenhum outro rótulo, título ou cabeçalho de coluna usa caixa alta; códigos literais em mono (prefixo de projeto, `WEB-0001`) são caixa alta por serem o próprio dado, não por estilo. A única exceção sancionada é o carimbo da etiqueta de evidência (800, 12px, 0.06em), que imita um carimbo de borracha físico, assim como a pulseira imita a física.",
+        "section": "typography"
+      },
+      {
+        "name": "The Display Stays Public Rule",
+        "body": "Pesos 800 e tamanhos acima de 28px pertencem só à superfície pública (escala Landing display). Telas autenticadas não os usam.",
         "section": "typography"
       },
       {
@@ -518,24 +638,38 @@
         "name": "The One Sheet Rule",
         "body": "Numa tela, só o conteúdo principal vira folha branca com borda (a fila no painel; o cartão do achado e a ficha no detalhe). O resto são seções sobre o papel separadas por fios.",
         "section": "elevation"
+      },
+      {
+        "name": "The Object Shadow Rule",
+        "body": "Sombra na landing é só de objeto (a etiqueta e as capturas); painéis, o formulário e qualquer superfície de interface continuam sob a Flat Paper Rule.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "A superfície pública tem um único movimento orquestrado, o da etiqueta e do carimbo. Nada mais entra com animação ao rolar.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do ordenar qualquer lista de achados por severidade primeiro e prazo depois, com a pulseira na primeira coluna.",
-      "Do usar a pulseira (cápsula sólida, 11px, 700, 0.06em, caixa alta) sempre que a severidade de um achado aparecer isolada.",
-      "Do fazer cada número do painel levar a uma lista filtrada.",
-      "Do separar áreas com fios de 1px e com a troca papel/branco; seções secundárias ficam sobre o papel, abertas por um fio.",
-      "Do usar JetBrains Mono para códigos, localizações e CWE, e Atkinson Hyperlegible Next para todo o resto.",
-      "Do manter algarismos tabulares em contagens, datas e prazos.",
-      "Do escrever prazos em forma relativa (\"Vencido há 3 dias\") com a data abaixo."
+      "Do ordenar qualquer lista de achados por severidade primeiro e prazo depois, com a pulseira na primeira coluna.\r",
+      "Do usar a pulseira (cápsula sólida, 11px, 700, 0.06em, caixa alta) sempre que a severidade de um achado aparecer isolada.\r",
+      "Do fazer cada número do painel levar a uma lista filtrada.\r",
+      "Do separar áreas com fios de 1px e com a troca papel/branco; seções secundárias ficam sobre o papel, abertas por um fio.\r",
+      "Do usar JetBrains Mono para códigos, localizações e CWE, e Atkinson Hyperlegible Next para todo o resto.\r",
+      "Do manter algarismos tabulares em contagens, datas e prazos.\r",
+      "Do escrever prazos em forma relativa (\"Vencido há 3 dias\") com a data abaixo.\r",
+      "Do provar o produto na superfície pública só com dados fictícios da carga de demonstração e capturas reais do app (`public/landing/*.webp`, cada uma com seu `.json` de origem), declarando que são fictícios.\r",
+      "Do manter a superfície pública no tema escuro por `.tema-escuro`, com o verde só na ação primária, nos links e no carimbo."
     ],
     "donts": [
-      "Don't usar as cores de severidade em status, botões, links ou gráficos que não sejam de severidade.",
-      "Don't indicar severidade ou status só por cor; sempre há rótulo.",
-      "Don't montar o painel como grade de cartões de métricas com números grandes, nem envolver cada bloco lateral em cartão.",
-      "Don't pôr sombra em painéis, linhas ou no cabeçalho; sombra só em camadas flutuantes.",
-      "Don't usar caixa alta fora da pulseira.",
-      "Don't usar o vermelho de severidade crítica para indicar vencimento ou erro; isso é o vermelho-alerta.",
+      "Don't usar as cores de severidade em status, botões, links ou gráficos que não sejam de severidade.\r",
+      "Don't indicar severidade ou status só por cor; sempre há rótulo.\r",
+      "Don't montar o painel como grade de cartões de métricas com números grandes, nem envolver cada bloco lateral em cartão.\r",
+      "Don't pôr sombra em painéis, linhas ou no cabeçalho; sombra só em camadas flutuantes e, na landing, na etiqueta e nas capturas.\r",
+      "Don't usar caixa alta fora da pulseira e do carimbo da etiqueta.\r",
+      "Don't inventar métricas, clientes, logos ou depoimentos na superfície pública.\r",
+      "Don't usar a escala Landing display (800, acima de 28px) em telas autenticadas.\r",
+      "Don't usar o vermelho de severidade crítica para indicar vencimento ou erro; isso é o vermelho-alerta.\r",
       "Don't introduzir um segundo tom de destaque além do verde-prontuário."
     ]
   }

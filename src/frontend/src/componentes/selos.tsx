@@ -129,10 +129,11 @@ export function SeloStatus({ status, className }: { status: StatusAchado; classN
 
 const DIA = 24 * 60 * 60 * 1000
 
-export function diasAtePrazo(data: string | null): number | null {
+// O dia corrente é o de UTC, o mesmo que o back-end usa para marcar o achado como vencido;
+// com o dia local, depois das 20h em Manaus um achado vencido aparecia como "há 0 dias".
+export function diasAtePrazo(data: string | null, agora = new Date()): number | null {
   if (!data) return null
-  const hoje = new Date()
-  const inicio = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())
+  const inicio = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate())
   return Math.round((Date.parse(`${data}T00:00:00Z`) - inicio) / DIA)
 }
 

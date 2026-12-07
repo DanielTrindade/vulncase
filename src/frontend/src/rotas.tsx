@@ -7,6 +7,7 @@ import { PaginaEditarAchado } from './paginas/achados/PaginaEditarAchado'
 import { PaginaNovoAchado } from './paginas/achados/PaginaNovoAchado'
 import { PaginaConta } from './paginas/conta/PaginaConta'
 import { PaginaEntrar } from './paginas/entrar/PaginaEntrar'
+import { PaginaInicio } from './paginas/inicio/PaginaInicio'
 import { PaginaNaoEncontrada } from './paginas/erro/PaginaNaoEncontrada'
 import { PaginaPainel } from './paginas/painel/PaginaPainel'
 import { PaginaFormularioProjeto } from './paginas/projetos/PaginaFormularioProjeto'
@@ -15,6 +16,7 @@ import { PaginaProjetos } from './paginas/projetos/PaginaProjetos'
 import { PaginaUsuarios } from './paginas/usuarios/PaginaUsuarios'
 
 export const roteador = createBrowserRouter([
+  { path: '/', element: <PaginaInicio /> },
   { path: '/entrar', element: <PaginaEntrar /> },
   {
     element: <RotaProtegida />,
@@ -22,7 +24,7 @@ export const roteador = createBrowserRouter([
       {
         element: <Layout />,
         children: [
-          { index: true, element: <PaginaPainel /> },
+          { path: 'painel', element: <PaginaPainel /> },
           { path: 'conta', element: <PaginaConta /> },
           { path: 'achados', element: <PaginaAchados /> },
           { path: 'achados/:id', element: <PaginaAchado /> },

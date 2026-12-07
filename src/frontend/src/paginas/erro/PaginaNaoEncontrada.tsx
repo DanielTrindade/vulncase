@@ -8,7 +8,7 @@ export function PaginaNaoEncontrada() {
       titulo="Página não encontrada"
       acao={
         <Button asChild>
-          <Link to="/">Ir para o painel</Link>
+          <Link to="/painel">Ir para o painel</Link>
         </Button>
       }
     >

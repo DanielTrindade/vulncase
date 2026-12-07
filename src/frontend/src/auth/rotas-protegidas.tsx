@@ -19,6 +19,6 @@ export function RotaProtegida() {
  */
 export function RotaPapel({ papeis }: { papeis: Papel[] }) {
   const { temPapel } = useSessao()
-  if (!temPapel(...papeis)) return <Navigate to="/" replace />
+  if (!temPapel(...papeis)) return <Navigate to="/painel" replace />
   return <Outlet />
 }

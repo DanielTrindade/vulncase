@@ -64,11 +64,25 @@ O tema escuro segue a preferência do sistema e mantém as mesmas famílias de c
 | Detalhe do achado | Ações de transição no topo, longe do ciclo; responsável sozinho num cartão; área de envio de evidência sempre aberta. | A **próxima ação** fica ao lado das etapas do ciclo; quando o papel não tem ação, a tela diz o que se espera ("Aguardando a verificação de um analista"). Responsável, prazo e classificação numa ficha única. Envio de evidência sob demanda. Histórico como folha de evolução. |
 | Formulário do achado | Cada seção num cartão e barra de ações fixa, que nas capturas de página inteira aparecia no meio do formulário. | Uma folha única dividida em seções, com as ações no fim. |
 | Projeto | Cinco botões no cabeçalho. | **Registrar achado**, **Editar** e um menu **Relatórios** (CSV e PDF). |
-| Entrada | Painel decorativo com barras de severidade sem significado. | Formulário direto, com o cabeçalho verde do aplicativo. |
+| Entrada | Painel decorativo com barras de severidade sem significado. | A primeira tela da landing, com o formulário funcionando ao lado da etiqueta de evidência (seção 4). |
 
 A ordenação da fila exigiu uma mudança no *back-end*: o painel e a lista ordenada por severidade desempatam pela data-limite mais próxima (sem data-limite por último), e não mais pela data de registro. Há teste de integração para esse desempate.
 
-## 4. Revisão contra padrões genéricos
+## 4. Landing e entrada
+
+O endereço `/` passou a ser uma página pública de apresentação; o painel foi para `/painel`. Quem já tem sessão e abre `/` vai direto ao painel. A entrada anterior (meia tela verde e formulário ao lado) foi descartada por parecer genérica, desconectada do app e com "cara de coisa farmacêutica", nas palavras do usuário.
+
+A landing e a entrada usam o mesmo mundo do app no **tema escuro**, fixo nessas duas telas: fundo tinta, verde claro só na ação principal, pulseiras de severidade. A composição foi escolhida entre três estruturas sorteadas pela *skill* `impeccable` (o ciclo como mapa, a etiqueta de evidência e o livro de registro). A escolhida foi a **etiqueta de evidência**:
+
+- **Primeira tela:** o título "Toda vulnerabilidade com quem, quando e por quê.", o formulário de entrada funcionando e um achado fictício da carga de demonstração (WEB-0001) como uma etiqueta de cadeia de custódia, com localização, classificação, evidência com *hash* e o histórico de quem tocou nele.
+- **Movimento:** a etiqueta entra balançando no cordão e assenta; depois o carimbo da etapa ("Aguardando verificação") é batido. É o único momento orquestrado e some com `prefers-reduced-motion`.
+- **Como funciona:** as quatro etapas do ciclo (registrar, corrigir, verificar, encerrar), com o papel responsável por cada uma.
+- **Telas:** capturas reais do painel e do detalhe, no tema escuro, com a carga de demonstração.
+- **`/entrar`:** mostra a mesma primeira tela, sem as seções de baixo, com o campo de e-mail focado. A entrada deixa de ser uma tela à parte e passa a ser a porta da landing.
+
+O contrato de direção desta superfície fica em [`src/frontend/.impeccable/surfaces/src-paginas-inicio.md`](../src/frontend/.impeccable/surfaces/src-paginas-inicio.md).
+
+## 5. Revisão contra padrões genéricos
 
 **Tabela 3 — Padrões evitados**
 
@@ -81,7 +95,7 @@ A ordenação da fila exigiu uma mudança no *back-end*: o painel e a lista orde
 | Fonte monoespaçada como enfeite "técnico". | Reservada a identificadores que são código. |
 | Tema padrão do shadcn/ui. | Paleta, tipografia e raios próprios (6 px nos controles, 8 px nos painéis). |
 
-## 5. Movimento
+## 6. Movimento
 
 **Tabela 4 — Regras de movimento**
 
@@ -96,13 +110,13 @@ A ordenação da fila exigiu uma mudança no *back-end*: o painel e a lista orde
 
 A revelação animada da faixa de severidade do painel foi removida: numa ferramenta de uso diário, a tela abre pronta para a tarefa. Com `prefers-reduced-motion: reduce`, restam apenas transições de opacidade e cor.
 
-## 6. Restrições de segurança
+## 7. Restrições de segurança
 
 A interface continua sob a CSP sem `unsafe-inline`: as fontes são servidas pela própria aplicação (pacotes `@fontsource-variable`), não há *script* externo e nenhum conteúdo cadastrado é interpretado como HTML. As proporções das barras de severidade são aplicadas pelo CSSOM (`element.style`), que a CSP permite.
 
 Três dependências exigem ajuste para respeitar a CSP: o Sonner e o Radix Select injetam `<style>` em tempo de execução, e essas injeções são removidas no *build* por um *plugin* do Vite (`src/frontend/vite.config.ts`), com o CSS equivalente servido no pacote; o `react-style-singleton`, usado no bloqueio de rolagem dos diálogos, é substituído por um módulo vazio (`src/frontend/src/lib/sem-estilo-inline.ts`); e o Zod roda sem compilação JIT, que testaria `new Function` e esbarraria em `script-src 'self'`.
 
-## 7. Antes e depois
+## 8. Antes e depois
 
 As capturas da Tabela 5 partem da carga de demonstração, em 1440 px de largura, com a conta de analista. As de antes são da primeira versão do redesenho.
 

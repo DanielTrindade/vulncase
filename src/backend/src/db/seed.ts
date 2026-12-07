@@ -55,6 +55,12 @@ const PROJETOS = [
       'Aplicação deliberadamente vulnerável (OWASP Juice Shop) executada localmente em http://localhost:3001 para as atividades de Segurança de Aplicações Web.',
   },
   {
+    prefixo: 'MOB',
+    nome: 'Aplicativo móvel de teste',
+    descricao:
+      'Aplicativo Android deliberadamente vulnerável (DIVA) analisado em emulador nas atividades de Segurança de Aplicações Móveis.',
+  },
+  {
     prefixo: 'COD',
     nome: 'Revisão de código',
     descricao:
@@ -74,7 +80,7 @@ interface AchadoDemo {
   dataLimiteDias?: number
 }
 
-const A = { A01: 1, A02: 2, A03: 3, A05: 5, A07: 7, A09: 9 }
+const A = { A01: 1, A02: 2, A03: 3, A04: 4, A05: 5, A07: 7, A09: 9 }
 
 const ACHADOS: AchadoDemo[] = [
   // ---------------- REDE ----------------
@@ -237,6 +243,68 @@ const ACHADOS: AchadoDemo[] = [
       correcaoProposta: 'Remover ou generalizar o cabeçalho Server no proxy.',
       categoriaOwaspId: A.A05,
       cweId: 200,
+    },
+    passos: [],
+  },
+  {
+    projeto: 'WEB',
+    dados: {
+      titulo: 'Troca de e-mail da conta sem proteção contra CSRF',
+      descricao:
+        'A alteração do e-mail aceita POST com o cookie de sessão e sem token anti-CSRF nem verificação de origem; uma página de terceiros consegue disparar a requisição.',
+      origem: 'TesteAplicacaoWeb',
+      severidade: 'Alta',
+      localizacao: 'POST /rest/user/change-email',
+      impacto:
+        'Um atacante troca o e-mail da vítima autenticada e, em seguida, recupera a senha da conta.',
+      passosReproducao:
+        '1. Entrar na aplicação.\n2. Abrir, em outra aba, uma página com um formulário que envia POST para /rest/user/change-email.\n3. Observar o e-mail da conta alterado.',
+      correcaoProposta:
+        'Exigir token anti-CSRF ou verificar Origin e Sec-Fetch-Site, e definir o cookie de sessão com SameSite=Lax.',
+      categoriaOwaspId: A.A01,
+      cweId: 352,
+    },
+    passos: [],
+    dataLimiteDias: 12,
+  },
+  // ---------------- MOB ----------------
+  {
+    projeto: 'MOB',
+    dados: {
+      titulo: 'Credenciais salvas em SharedPreferences sem criptografia',
+      descricao:
+        'O aplicativo grava usuário e senha em texto claro em shared_prefs, legível por qualquer processo com acesso ao armazenamento do app (root ou backup).',
+      origem: 'TesteAplicacaoMovel',
+      severidade: 'Alta',
+      localizacao: 'jakhar.aseem.diva/shared_prefs/jakhar.aseem.diva_preferences.xml',
+      impacto: 'Quem obtiver uma cópia do armazenamento do app tem as credenciais da conta.',
+      passosReproducao:
+        '1. Salvar credenciais na tela "Insecure Data Storage - Part 1".\n2. adb shell run-as jakhar.aseem.diva cat shared_prefs/*.xml\n3. Observar usuário e senha em texto claro.',
+      correcaoProposta:
+        'Não guardar a senha; se for preciso guardar um segredo, usar o Android Keystore com EncryptedSharedPreferences.',
+      categoriaOwaspId: A.A04,
+      cweId: 312,
+    },
+    passos: [{ atribuir: 'dev' }, { para: 'EmCorrecao', por: 'analista' }],
+    dataLimiteDias: 20,
+  },
+  {
+    projeto: 'MOB',
+    dados: {
+      titulo: 'Número do cartão registrado no logcat',
+      descricao:
+        'A tela de pagamento escreve o número completo do cartão no log do sistema ao tratar um erro de validação.',
+      origem: 'TesteAplicacaoMovel',
+      severidade: 'Media',
+      localizacao: 'jakhar.aseem.diva.LogActivity (Log.e)',
+      impacto:
+        'Outros apps com permissão de leitura de log, ou quem tiver acesso ao dispositivo, leem os dados do cartão.',
+      passosReproducao:
+        '1. Abrir a tela "Insecure Logging" e informar um cartão.\n2. adb logcat | grep diva\n3. Observar o número completo no log.',
+      correcaoProposta:
+        'Remover dados sensíveis das mensagens de log e desativar logs de depuração na build de release.',
+      categoriaOwaspId: A.A09,
+      cweId: 532,
     },
     passos: [],
   },

@@ -25,7 +25,7 @@ Não detecta vulnerabilidades nem importa resultados de scanners: é o registro 
 ## Operating Context
 
 - Ciclo: Aberto → Em correção → Aguardando verificação → Corrigido; saídas laterais Falso positivo e Risco aceito (só Admin); reabrir exige justificativa. Fonte única: docs/03-modelagem.md, seção 6.
-- Origens de achado: rede, aplicação web, revisão de código. Localização pode ser URL/rota, arquivo e linha, ou host e porta.
+- Origens de achado: rede, aplicação web, aplicação móvel, revisão de código, configuração. Localização pode ser URL/rota, arquivo e linha, ou host e porta.
 - Evidências anexadas: imagens, PDF, texto, capturas .pcap (até 5 MB).
 - Projeto acadêmico apresentado a banca/turma; roteiro de aceite em docs/07-criterios-de-aceite.md e scripts/roteiro-aceite.cjs dependem de seletores da interface.
 
@@ -40,7 +40,7 @@ Não detecta vulnerabilidades nem importa resultados de scanners: é o registro 
 
 ## Evidence on Hand
 
-- Carga de demonstração com 3 projetos e 12 achados fictícios (WEB-, REDE-, COD-) e contas de analista, desenvolvedor e administrador.
+- Carga de demonstração com 4 projetos e 15 achados fictícios (WEB-, REDE-, MOB-, COD-) e contas de analista, desenvolvedor e administrador.
 - Apenas dados fictícios ou de laboratório autorizado; não fabricar clientes, métricas ou depoimentos.
 
 ## Product Principles

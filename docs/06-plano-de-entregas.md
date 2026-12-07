@@ -68,15 +68,16 @@ Verificação de segurança:
 
 ## 3. Dados de demonstração
 
-A carga de demonstração cria três usuários (um de cada papel) e três projetos. Os achados vêm de ambientes de laboratório, o que conecta a ferramenta às três disciplinas do módulo.
+A carga de demonstração cria três usuários (um de cada papel), quatro projetos e 15 achados. Os achados vêm de ambientes de laboratório, o que conecta a ferramenta às três disciplinas do módulo.
 
 | Projeto | Prefixo | Origem dos achados | Exemplos |
 |---|---|---|---|
 | Laboratório de redes | `REDE` | Atividades de análise de tráfego e varredura da disciplina | Telnet com credenciais em texto claro (CWE-319); HTTP sem TLS em formulário de autenticação; serviço de banco exposto na rede |
-| Aplicação web de teste | `WEB` | Aplicação deliberadamente vulnerável, como OWASP Juice Shop ou DVWA, executada localmente | SQL Injection no *login* (CWE-89); XSS refletido na busca (CWE-79); acesso a rota administrativa sem autorização (CWE-862) |
-| Revisão de código | `COD` | Trechos de código revisados pela equipe | Segredo *hardcoded* (CWE-798); senha armazenada sem *hash* (CWE-256); validação de entrada ausente (CWE-20) |
+| Aplicação web de teste | `WEB` | Aplicação deliberadamente vulnerável, como OWASP Juice Shop ou DVWA, executada localmente | SQL Injection no *login* (CWE-89); XSS refletido na busca (CWE-79); acesso a rota administrativa sem autorização (CWE-862); troca de e-mail sem proteção contra CSRF (CWE-352) |
+| Aplicativo móvel de teste | `MOB` | Aplicativo Android deliberadamente vulnerável (DIVA) analisado em emulador | Credenciais em `SharedPreferences` sem criptografia (CWE-312); número do cartão registrado no *logcat* (CWE-532) |
+| Revisão de código | `COD` | Trechos de código revisados pela equipe | Segredo *hardcoded* (CWE-798); senha armazenada sem *hash* (CWE-256); validação de entrada ausente (CWE-20); *token* de sessão registrado no *log* |
 
-Os achados de demonstração devem cobrir todos os status e todas as severidades, para que o painel mostre todos os indicadores.
+Os achados de demonstração devem cobrir todos os status e todas as severidades, para que o painel mostre todos os indicadores, e todos os exemplos de vulnerabilidade citados no enunciado da Trilha 3, inclusive CSRF e os problemas de aplicações móveis.
 
 ## 4. Roteiro da apresentação
 
