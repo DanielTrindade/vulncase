@@ -159,3 +159,33 @@ export function useComentar(achadoId: string) {
     onSuccess: () => void qc.invalidateQueries({ queryKey: chavesAchados.historico(achadoId) }),
   })
 }
+
+export interface DadosSemelhantes {
+  titulo: string
+  localizacao: string
+  cweId: number | null
+}
+
+/** Possíveis duplicatas do achado sendo registrado ou editado (issue #50). */
+export function useSemelhantes(projetoId: string, dados: DadosSemelhantes, excluirId?: string) {
+  const titulo = dados.titulo.trim()
+  const localizacao = dados.localizacao.trim()
+  const comparaTitulo = titulo.length >= 8
+  const comparaLocalizacao = localizacao !== '' && dados.cweId !== null
+  const query: Record<string, string> = {}
+  if (comparaTitulo) query.titulo = titulo
+  if (comparaLocalizacao) {
+    query.localizacao = localizacao
+    query.cweId = String(dados.cweId)
+  }
+  if (excluirId) query.excluirId = excluirId
+  return useQuery({
+    queryKey: [...chavesAchados.todos, 'semelhantes', projetoId, query],
+    queryFn: () =>
+      ler(api.api.projetos[':id'].achados.semelhantes.$get({ param: { id: projetoId }, query })),
+    enabled: comparaTitulo || comparaLocalizacao,
+    placeholderData: keepPreviousData,
+    staleTime: 30_000,
+  })
+}
+export type Semelhante = NonNullable<ReturnType<typeof useSemelhantes>['data']>['itens'][number]

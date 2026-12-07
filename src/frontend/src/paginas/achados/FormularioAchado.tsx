@@ -28,6 +28,7 @@ import { Input } from '@/componentes/ui/input'
 import { NativeSelect, NativeSelectOption } from '@/componentes/ui/native-select'
 import { Spinner } from '@/componentes/ui/spinner'
 import { Textarea } from '@/componentes/ui/textarea'
+import { AvisoDuplicatas } from './AvisoDuplicatas'
 import type { ReactNode } from 'react'
 
 /** Valores do formulário: campos numéricos opcionais aceitam vazio (null). */
@@ -127,6 +128,8 @@ export function FormularioAchado({ achado, projetoId, aoRecarregar }: Props) {
     defaultValues: valoresIniciais(achado),
   })
   const cwe = useWatch({ control, name: 'cweId' })
+  const titulo = useWatch({ control, name: 'titulo' })
+  const localizacao = useWatch({ control, name: 'localizacao' })
 
   const aoEnviar = handleSubmit(async (dados) => {
     setErroGeral(null)
@@ -295,6 +298,13 @@ export function FormularioAchado({ achado, projetoId, aoRecarregar }: Props) {
               />
             </Campo>
           </div>
+          <AvisoDuplicatas
+            projetoId={projetoId}
+            titulo={titulo ?? ''}
+            localizacao={localizacao ?? ''}
+            cweId={cweValido ? cwe : null}
+            excluirId={achado?.id}
+          />
         </Secao>
 
         <Secao

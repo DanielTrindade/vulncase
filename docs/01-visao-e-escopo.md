@@ -59,7 +59,7 @@ Os itens a seguir não fazem parte do projeto em nenhuma entrega:
 - execução de varreduras, testes de intrusão ou qualquer tipo de detecção automática de vulnerabilidades;
 - importação de resultados de ferramentas externas (Nmap, OWASP ZAP, Burp Suite, ferramentas SAST);
 - integração com rastreadores de tarefas (Jira, GitHub Issues, GitLab Issues) ou com *pipelines* de integração contínua;
-- deduplicação automática de achados;
+- deduplicação automática de achados (mesclar ou bloquear registros); o VulnCase apenas avisa sobre possíveis duplicatas (RF31);
 - cálculo de nota CVSS a partir de vetores;
 - sincronização com bases públicas de CVE ou CWE;
 - notificações por e-mail, mensageria ou *webhooks*;

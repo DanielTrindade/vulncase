@@ -61,6 +61,7 @@ flowchart LR
 | A17 | *Elevation of privilege* | Desenvolvedor conclui correção de achado atribuído a outra pessoa. | Verificação de propriedade na função `transicionar`. | RN04 |
 | A18 | *Spoofing* | Roubo do banco expõe sessões ativas. | O banco guarda apenas o *hash* SHA-256 do *token* de sessão. | RNF04 |
 | A19 | *Spoofing* | Fixação de sessão. | Novo *token* emitido a cada entrada; sessões revogadas na troca de senha. | RNF04 |
+| A20 | *Denial of service* | Consulta de possíveis duplicatas usada para forçar comparações caras de texto. | Busca restrita aos achados não encerrados de um projeto; título de no máximo 160 caracteres e comparação só a partir de 8; no máximo cinco resultados; parâmetros validados por esquema estrito; a rota expõe só o que a listagem já mostra a qualquer usuário autenticado. | RF31, RNF07 |
 
 ## 4. Riscos aceitos no protótipo
 

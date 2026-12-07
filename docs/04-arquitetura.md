@@ -170,6 +170,7 @@ Todas as rotas ficam sob `/api`, exigem sessão válida (exceto `POST /api/auth/
 | POST | `/api/projetos/{id}/arquivar` | Analista, Admin | Arquiva projeto. | RF09 |
 | GET | `/api/projetos/{id}/painel` | todos | Indicadores do projeto. | RF27 |
 | GET | `/api/painel` | todos | Indicadores gerais. | RF28 |
+| GET | `/api/projetos/{id}/achados/semelhantes` | todos | (D) Possíveis duplicatas: até cinco achados não encerrados do projeto com a mesma localização e o mesmo CWE ou título parecido (parâmetros `titulo`, `localizacao`, `cweId` e `excluirId`). | RF31 |
 | GET | `/api/projetos/{id}/ativos` | todos | (D) Lista ativos. | RF11 |
 | POST | `/api/projetos/{id}/ativos` | Analista, Admin | (D) Cadastra ativo. | RF11 |
 | GET | `/api/achados` | todos | Lista com filtros e paginação. | RF18 |

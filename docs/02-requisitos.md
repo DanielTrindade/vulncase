@@ -89,6 +89,7 @@ A Tabela 1 resume as permissões por ação.
 | RF28 | O sistema deve exibir painel geral com os mesmos indicadores agregados de todos os projetos ativos. | M |
 | RF29 | O sistema deve exportar os achados de um projeto em CSV. | D |
 | RF30 | O sistema deve gerar relatório do projeto em PDF com resumo, indicadores e lista de achados. | D |
+| RF31 | Ao registrar ou editar um achado, o sistema deve avisar sobre possíveis duplicatas: achados não encerrados do mesmo projeto com a mesma localização e o mesmo CWE, ou com título parecido. O aviso não impede o registro. | D |
 
 ## 3. Requisitos não funcionais
 
@@ -171,6 +172,7 @@ Concluído o MVP, foram implementados os requisitos desejáveis listados na Tabe
 | RF25, RF26, RNF14, RNF15 | Evidências com lista de extensões, verificação de assinatura, SHA-256, nome UUID e *download* como anexo. |
 | RF29 | Exportação CSV com neutralização de fórmulas (CWE-1236). |
 | RF30 | Relatório PDF gerado por código, sem interpretação de HTML. |
+| RF31 | Aviso de possíveis duplicatas no formulário do achado: mesma localização (sem diferença de maiúsculas e espaços) e mesmo CWE, ou título com similaridade de trigramas (`pg_trgm`) a partir de 0,4; no máximo cinco candidatos, sem bloquear o registro. |
 | RNF22 | Listagem com 5.000 achados abaixo de 1 s, verificada por teste automatizado. |
 
 ## Referências
