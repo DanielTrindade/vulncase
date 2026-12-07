@@ -50,7 +50,11 @@ Os itens abaixo entram apenas se o MVP estiver concluído e testado:
 - prazo de correção calculado a partir da severidade;
 - exportação de relatório do projeto em CSV;
 - exportação de relatório do projeto em PDF;
-- campo opcional para identificador CVE e nota CVSS informada manualmente.
+- campo opcional para identificador CVE e nota CVSS informada manualmente;
+- aviso de possíveis duplicatas ao registrar um achado;
+- resumo automático, em texto, dos achados no painel e no relatório.
+
+Os dois últimos itens foram incluídos depois da comparação do projeto com o enunciado da Trilha 3, registrada no [documento 10](10-enunciado-e-rastreabilidade.md).
 
 ## 7. Fora do escopo
 

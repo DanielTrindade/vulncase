@@ -19,6 +19,7 @@ O VulnCase centraliza os achados de segurança de um projeto em um único fluxo:
 | [07 — Critérios de aceite](docs/07-criterios-de-aceite.md) | Execução do roteiro de aceite do MVP, com capturas de tela |
 | [08 — Verificação de segurança](docs/08-verificacao-de-seguranca.md) | Testes de segurança da própria ferramenta, OWASP ZAP, dependências e segredos |
 | [09 — Design da interface](docs/09-design-da-interface.md) | Sistema visual, componentes shadcn/ui, movimento e compatibilidade com a CSP |
+| [10 — Enunciado e rastreabilidade](docs/10-enunciado-e-rastreabilidade.md) | Enunciado da Trilha 3 e relação de cada item com a funcionalidade, os requisitos e as evidências |
 
 ## Como executar
 
@@ -31,7 +32,7 @@ cp .env.example .env   # preencha POSTGRES_PASSWORD, ADMIN_EMAIL_INICIAL e ADMIN
 docker compose up --build
 ```
 
-- Front-end: <https://localhost>
+- Front-end: <https://localhost> (página pública com a entrada; a aplicação fica em `/painel` depois de entrar)
 - API: <https://localhost/api/health>
 
 O Caddy emite um certificado de uma autoridade local; o navegador exibirá um aviso na primeira visita. Para confiar na autoridade, execute `docker compose exec proxy caddy trust` ou importe `/data/caddy/pki/authorities/local/root.crt` do contêiner `proxy`.
@@ -40,7 +41,7 @@ Serviços: `db` (PostgreSQL 17), `api` (Hono), `web` (arquivos estáticos do Rea
 
 ### Dados de demonstração
 
-A carga cria um usuário de cada papel e os projetos `REDE`, `WEB` e `COD`, com achados em todos os status e severidades e histórico coerente (documento 06, seção 3). Ela só roda com `NODE_ENV=development` e não repete a carga se os projetos já existirem.
+A carga cria um usuário de cada papel e os projetos `REDE`, `WEB`, `MOB` e `COD`, com 15 achados em todos os status e severidades, exemplos de todas as vulnerabilidades citadas no enunciado e histórico coerente (documento 06, seção 3). Ela só roda com `NODE_ENV=development` e não repete a carga se os projetos já existirem.
 
 ```bash
 # no .env: NODE_ENV=development
