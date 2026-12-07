@@ -50,11 +50,14 @@ Ordem de prioridade dos itens desejáveis, do mais ao menos relevante para a dem
 4. [x] Comentários (RF21)
 5. [x] Ativos (RF11, RF22)
 6. [x] Relatório PDF (RF30)
+7. [x] Aviso de possíveis duplicatas (RF31), após a comparação com o enunciado ([documento 10](10-enunciado-e-rastreabilidade.md))
+8. [x] Resumo automático dos achados no painel e no PDF (RF32), após a mesma comparação
 
 Verificação de segurança:
 
 - [x] Testes da seção 5 do documento 05 registrados como achados
 - [x] `pnpm audit` e `gitleaks` sem pendências críticas
+- [x] Integração contínua com *build*, varredura das imagens, análise estática, roteiro de aceite e ZAP *baseline* a cada *pull request* (seção 7 do documento 04)
 - [ ] Apresentação e vídeo de demonstração
 
 ## 2. Divisão sugerida do trabalho
