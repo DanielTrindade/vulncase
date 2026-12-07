@@ -332,6 +332,12 @@ export function PainelIndicadores({
 }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <p
+        data-testid="resumo"
+        className="max-w-[80ch] text-[16px] leading-relaxed text-foreground lg:col-span-2"
+      >
+        {dados.resumo.join(' ')}
+      </p>
       <Fila dados={dados} projetoId={projetoId} />
       <aside className="grid gap-7 lg:pt-1">
         <Severidades dados={dados} projetoId={projetoId} />

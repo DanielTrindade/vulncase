@@ -19,7 +19,7 @@ export function PaginaPainel() {
         titulo="Fila de triagem"
         descricao={
           d
-            ? `Olá, ${primeiroNome}. ${d.totalAbertos} ${d.totalAbertos === 1 ? 'achado aberto' : 'achados abertos'} em ${d.projetosAtivos} ${d.projetosAtivos === 1 ? 'projeto ativo' : 'projetos ativos'}, do mais grave ao menos grave.`
+            ? `Olá, ${primeiroNome}. Achados de ${d.projetosAtivos} ${d.projetosAtivos === 1 ? 'projeto ativo' : 'projetos ativos'}, do mais grave ao menos grave.`
             : `Olá, ${primeiroNome}.`
         }
         acoes={temPapel('Analista', 'Administrador') ? <RegistrarAchado /> : undefined}

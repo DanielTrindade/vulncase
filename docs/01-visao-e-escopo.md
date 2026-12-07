@@ -67,7 +67,7 @@ Os itens a seguir não fazem parte do projeto em nenhuma entrega:
 - múltiplas organizações isoladas na mesma instância (*multi-tenancy*);
 - permissões por projeto: os papéis são globais na instância;
 - aplicativo móvel nativo;
-- resumo automático de achados por inteligência artificial;
+- resumo automático de achados por inteligência artificial; o VulnCase gera um resumo determinístico, montado só a partir dos indicadores (RF32);
 - implantação em ambiente de produção pública.
 
 ## 8. Limites e restrições

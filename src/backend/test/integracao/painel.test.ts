@@ -12,6 +12,7 @@ type Ind = {
   semResponsavel: number
   vencidos: number
   maisGraves: { codigo: string; severidade: string; vencido: boolean }[]
+  resumo: string[]
 }
 
 describe('painel', () => {
@@ -113,6 +114,18 @@ describe('painel', () => {
     expect(p.vencidos).toBe(2)
     expect(p.maisGraves.map((m) => m.severidade)).toEqual(['Critica', 'Alta', 'Alta'])
     expect(p.maisGraves[0]!.vencido).toBe(true)
+  })
+
+  it('painel do projeto traz o resumo em texto (issue #51)', async () => {
+    const res = await t.requisitar(`/api/projetos/${p1.id}/painel`, { cookie })
+    const p = (await res.json()) as Ind
+    expect(p.resumo).toEqual([
+      '3 achados abertos, 1 crítico e 2 de severidade alta.',
+      `2 passaram do prazo; o mais atrasado é ${p1.prefixo}-0001, vencido há 1 dia, sem responsável.`,
+      '1 está sem responsável.',
+      '1 aguarda verificação.',
+      'Nos últimos 30 dias, 1 foi corrigido.',
+    ])
   })
 
   it('painel geral agrega apenas os projetos ativos', async () => {
