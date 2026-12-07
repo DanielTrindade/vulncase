@@ -207,6 +207,14 @@ describe('matriz de autorização por rota e papel', () => {
       }),
     },
     {
+      rota: 'GET /api/projetos/:id/achados/semelhantes',
+      esperado: todos(200),
+      montar: async () => ({
+        metodo: 'GET',
+        caminho: `/api/projetos/${(await projeto()).id}/achados/semelhantes?titulo=SQL%20Injection%20no%20login`,
+      }),
+    },
+    {
       rota: 'GET /api/projetos/:id/relatorio.pdf',
       esperado: todos(200),
       montar: async () => ({

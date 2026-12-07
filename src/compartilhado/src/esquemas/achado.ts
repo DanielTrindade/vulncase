@@ -149,3 +149,23 @@ export const esquemaAtivo = z.strictObject({
 })
 export type EntradaAtivo = z.infer<typeof esquemaAtivo>
 export type FormularioAtivo = z.input<typeof esquemaAtivo>
+
+/**
+ * Consulta de possíveis duplicatas (issue #50): os dados do achado sendo registrado ou
+ * editado. excluirId tira o próprio achado da comparação na edição.
+ */
+export const esquemaSemelhantes = z.strictObject({
+  titulo: z.string().trim().max(160, 'Máximo de 160 caracteres.').optional(),
+  localizacao: z.string().trim().max(500, 'Máximo de 500 caracteres.').optional(),
+  cweId: z.coerce
+    .number('Informe o número da CWE.')
+    .int('Informe o número da CWE.')
+    .min(1, `Informe o número da CWE (1 a ${CWE_MAXIMO}).`)
+    .max(CWE_MAXIMO, `Informe o número da CWE (1 a ${CWE_MAXIMO}).`)
+    .optional(),
+  excluirId: uuid.optional(),
+})
+export type ConsultaSemelhantes = z.input<typeof esquemaSemelhantes>
+export type FiltroSemelhantes = z.infer<typeof esquemaSemelhantes>
+export const MOTIVOS_SEMELHANCA = ['localizacao-cwe', 'titulo'] as const
+export type MotivoSemelhanca = (typeof MOTIVOS_SEMELHANCA)[number]

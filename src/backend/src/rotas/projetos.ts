@@ -4,6 +4,7 @@ import {
   esquemaCriarAchado,
   esquemaFiltroProjetos,
   esquemaProjeto,
+  esquemaSemelhantes,
   paramId,
 } from '@vulncase/compartilhado'
 import type { Ambiente } from '../ambiente.js'
@@ -13,6 +14,7 @@ import { validar } from '../middlewares/validacao.js'
 import { registrarAchado } from '../servicos/achados.js'
 import { criarAtivo, listarAtivos } from '../servicos/ativos.js'
 import { painelProjeto } from '../servicos/painel.js'
+import { buscarSemelhantes } from '../servicos/semelhantes.js'
 import { gerarRelatorioCsv } from '../servicos/relatorio-csv.js'
 import { gerarRelatorioPdf } from '../servicos/relatorio-pdf.js'
 import {
@@ -58,6 +60,23 @@ export const rotasProjetos = new Hono<Ambiente>()
       'Cache-Control': 'no-store',
     })
   })
+  // Mesma regra da listagem de achados: qualquer usuário autenticado consulta.
+  .get(
+    '/:id/achados/semelhantes',
+    validar('param', paramId),
+    validar('query', esquemaSemelhantes),
+    async (c) =>
+      c.json(
+        {
+          itens: await buscarSemelhantes(
+            c.get('deps').db,
+            c.req.valid('param').id,
+            c.req.valid('query'),
+          ),
+        },
+        200,
+      ),
+  )
   .get('/:id/ativos', validar('param', paramId), async (c) =>
     c.json({ itens: await listarAtivos(c.get('deps').db, c.req.valid('param').id) }, 200),
   )
