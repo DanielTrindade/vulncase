@@ -122,7 +122,7 @@ vulncase/
 | Integrante | Matrícula | Papel principal |
 |---|---|---|
 | Daniel Trindade | [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| Davi Fonseca | 22401957 | [PREENCHER] |
 | [PREENCHER] | [PREENCHER] | [PREENCHER] |
 | [PREENCHER] | [PREENCHER] | [PREENCHER] |
 
