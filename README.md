@@ -121,7 +121,7 @@ vulncase/
 
 | Integrante | Matrícula | Papel principal |
 |---|---|---|
-| Daniel Trindade | [PREENCHER] | Desenvolvedor |
+| Daniel Trindade | 22400661 | Desenvolvedor |
 | Davi Fonseca | 22401957 | Desenvolvedor |
 | Cristiano Cardoso | 22400730 |Desenvolvedor |
 
