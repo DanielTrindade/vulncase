@@ -121,9 +121,8 @@ vulncase/
 
 | Integrante | Matrícula | Papel principal |
 |---|---|---|
-| Daniel Trindade | [PREENCHER] | [PREENCHER] |
-| Davi Fonseca | 22401957 | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] | [PREENCHER] |
+| Daniel Trindade | [PREENCHER] | Desenvolvedor |
+| Davi Fonseca | 22401957 | Desenvolvedor |
+| Cristiano Cardoso | 22400730 |Desenvolvedor |
 
 Professor: Eduardo Feitosa.
